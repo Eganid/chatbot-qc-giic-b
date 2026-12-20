@@ -145,14 +145,14 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
 
     <section class="card calc">
       <h2>Kalkulator CIL / FI</h2>
-      <p class="sub">Hitung gap, status sehat/tidak, NC%, dan pembagian OK Tanpa Repair / OK Repair.</p>
+      <p class="sub">Hitung gap, status sehat/tidak, persen defect FI, dan OK Tanpa Repair.</p>
       <div class="row">
         <div><label for="inCil">Total defect CIL (pcs)</label><input id="inCil" inputmode="numeric" placeholder="cth: 1205"></div>
-        <div><label for="inFi">Defect di FI: OK Repair + NC</label><input id="inFi" inputmode="numeric" placeholder="cth: 1729"></div>
+        <div><label for="inFi">Defect FI (OK Repair + NC) (pcs)</label><input id="inFi" inputmode="numeric" placeholder="cth: 1729"></div>
       </div>
       <div class="row">
         <div><label for="inQty">Qty Check FI (pcs)</label><input id="inQty" inputmode="numeric" placeholder="cth: 3888"></div>
-        <div><label for="inNc">NC (pcs)</label><input id="inNc" inputmode="numeric" placeholder="cth: 195"></div>
+        <div><label for="inOutflow">Outflow (pcs)</label><input id="inOutflow" inputmode="numeric" placeholder="cth: 195"></div>
       </div>
       <button class="btn btn-primary" id="calcBtn" type="button">Hitung</button>
       <div class="result" id="calcResult" role="status"></div>
@@ -423,23 +423,22 @@ QUICK.forEach(function(q){
 /* ---------- calculator ---------- */
 function num(id){var v=document.getElementById(id).value.replace(/[^\d]/g,"");return v?parseInt(v,10):null}
 document.getElementById("calcBtn").addEventListener("click",function(){
-  var cil=num("inCil"),fi=num("inFi"),nc=num("inNc"),qty=num("inQty");
+  var cil=num("inCil"),fi=num("inFi"),qty=num("inQty"),outflow=num("inOutflow");
   var box=document.getElementById("calcResult");
   box.className="result show warn";
-  if(cil==null||fi==null){box.innerHTML="Isi dulu <b>Total defect CIL</b> dan <b>Defect di FI (OK Repair + NC)</b>.";return}
+  if(cil==null||fi==null){box.innerHTML="Isi dulu <b>Total defect CIL</b> dan <b>Defect FI (OK Repair + NC)</b>.";return}
   var gap=fi-cil,gapPct=cil?Math.abs(gap)/cil*100:0,sehat=gapPct<5;
   box.className="result show "+(sehat?"ok":"bad");
   var rows="<tr><td>Gap (FI − CIL)</td><td>"+(gap>0?"+":"")+fmt(gap)+" ("+gapPct.toFixed(1).replace(".",",")+"%)</td></tr>";
-  if(nc!=null){
-    rows+="<tr><td>OK Repair</td><td>"+fmt(fi-nc)+"</td></tr>";
-    if(qty){
-      var ncPct=nc/qty*100;
-      rows+="<tr><td>NC % (target ≤4,5%)</td><td>"+ncPct.toFixed(2).replace(".",",")+"%</td></tr>"
-        +"<tr><td>OK Tanpa Repair</td><td>"+fmt(qty-fi)+"</td></tr>"
-        +"<tr><td>Total Qty OK</td><td>"+fmt(qty-nc)+"</td></tr>";
-      if(ncPct>=5)rows+="<tr><td colspan='2'><b>NC ≥5% → cek line bersama QC + Produksi.</b></td></tr>";
-      if(ncPct>5)rows+="<tr><td colspan='2'><b>Temuan defect di atas 5% → wajib lapor ke Kasie &amp; Foreman.</b></td></tr>";
-    }
+  if(qty){
+    var defectPct=fi/qty*100;
+    rows+="<tr><td>Defect FI % dari Qty Check (target ≤4,5%)</td><td>"+defectPct.toFixed(2).replace(".",",")+"%</td></tr>"
+      +"<tr><td>OK Tanpa Repair (Qty Check − Defect FI)</td><td>"+fmt(qty-fi)+"</td></tr>";
+    if(defectPct>5)rows+="<tr><td colspan='2'><b>Temuan defect di atas 5% → wajib lapor ke Kasie &amp; Foreman.</b></td></tr>";
+  }
+  if(outflow!=null){
+    rows+="<tr><td>Outflow (memo, tidak dikurang)</td><td>"+fmt(outflow)+"</td></tr>";
+    if(outflow>0)rows+="<tr><td colspan='2'><b>Ada outflow → sortir ulang + penjelasan tertulis.</b></td></tr>";
   }
   box.innerHTML="<b class='big'>Gap "+(sehat?"Sehat":"Tidak Sehat")+"</b><table>"+rows+"</table>"
     +(sehat?"<div>Selisih di bawah 5% CIL — cek juga sebarannya per part.</div>"
