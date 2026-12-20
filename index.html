@@ -141,7 +141,7 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
       <p>Tanya soal defect, CIL/FI, andon, gap, dan aturan sortir — dijawab dari aturan kerja tim QC GIIC B.</p>
       <div class="status-row">
         <div class="stat"><b>4,5%</b><span>Target defect</span></div>
-        <div class="stat"><b>&lt;5%</b><span>Gap sehat</span></div>
+        <div class="stat"><b>FI ≥ CIL</b><span>Gap sehat &lt;5%</span></div>
         <div class="stat"><b>12</b><span>Mold dipantau</span></div>
       </div>
     </section>
@@ -154,7 +154,7 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
 
     <section class="card calc">
       <h2>Kalkulator CIL / FI</h2>
-      <p class="sub">Hitung gap, status sehat/tidak, dan persen defect FI. Hasilnya dilengkapi <b>penjelasan arti angkanya dan tindakan yang harus dilakukan</b>, bukan angka saja. OK Tanpa Repair dan Qty Check saling mengisi — isi salah satu saja juga bisa.</p>
+      <p class="sub">Hitung gap, status sehat/tidak, dan persen defect FI. <b>Gap sehat kalau defect FI sama/lebih banyak dari CIL</b> dengan selisih di bawah 5% CIL — kalau CIL yang lebih banyak, itu kebalik dan tidak sehat. Hasilnya dilengkapi <b>penjelasan arti angkanya dan tindakan yang harus dilakukan</b>, bukan angka saja. OK Tanpa Repair dan Qty Check saling mengisi — isi salah satu saja juga bisa.</p>
       <div class="row">
         <div><label for="inCil">Total defect CIL (pcs)</label><input id="inCil" inputmode="numeric" placeholder="cth: 1205"></div>
         <div><label for="inFi">Defect FI (OK Repair + NC) (pcs)</label><input id="inFi" inputmode="numeric" placeholder="cth: 1729"></div>
@@ -240,12 +240,12 @@ var KB=[
 
 {id:"gap",keys:["gap","selisih cil","sehat","tidak sehat"],
  title:"Gap CIL vs FI",
- html:"<p><b>Gap</b> = selisih defect tercatat di <b>CIL</b> vs defect tercatat di <b>FI</b> (OK Repair + NC) — bukan vs Qty Check. Ini penanda apakah pencatatan dua sisi nyambung atau ada yang lolos/tidak tercatat.</p><div class='formula'>Gap = defect FI (OK Repair + NC) − defect CIL<br>Gap % = |gap| ÷ total CIL × 100%</div><div class='alert green'><b>SEHAT:</b> selisih di bawah 5% dari total CIL <b>dan</b> menyebar rata di semua part.</div><div class='alert red'><b>TIDAK SEHAT:</b> selisih 5% atau lebih, <b>atau</b> menumpuk di satu part/shift saja — walau persennya kecil.</div><p>Contoh nyata: 14 Des CIL 1.205 vs defect FI 1.729 → gap +524 (+43,5%) tidak sehat; 15 Des gap +1.010 (+72,5%) juga tidak sehat. Gap besar biasanya berarti ada part yang tidak tercatat di salah satu sisi, misalnya finishing lupa mencatat.</p><p>Coba hitung sendiri pakai <b>Kalkulator CIL/FI</b> di samping, atau ketik: <i>gap cil 1205 fi 1729</i>.</p>",
+ html:"<p><b>Gap</b> = selisih defect tercatat di <b>CIL</b> vs defect tercatat di <b>FI</b> (OK Repair + NC) — bukan vs Qty Check. Ini penanda apakah pencatatan dua sisi nyambung atau ada yang lolos/tidak tercatat.</p><p><b>Arah yang benar: defect di FI sama atau lebih banyak dari CIL</b> — FI pemeriksaan akhir, jadi temuan defect-nya wajar sama/lebih banyak. <b>Bukan</b> CIL yang harus lebih banyak; kalau CIL lebih banyak dari FI, itu <b>kebalik</b>.</p><div class='formula'>Gap = defect FI (OK Repair + NC) − defect CIL<br>Gap % = gap ÷ total CIL × 100%</div><div class='alert green'><b>SEHAT:</b> defect FI <b>sama/lebih banyak</b> dari CIL, selisihnya <b>di bawah 5%</b> dari total CIL, <b>dan</b> menyebar rata di semua part.</div><div class='alert red'><b>TIDAK SEHAT:</b> defect CIL <b>lebih banyak</b> dari FI (kebalik — berapapun selisihnya), <b>atau</b> FI melebihi CIL <b>5% atau lebih</b> (terlalu jauh, banyak defect tidak tertally di CIL), <b>atau</b> selisihnya menumpuk di satu part/shift saja.</div><p>Contoh nyata: 14 Des CIL 1.205 vs defect FI 1.729 → arahnya benar (FI lebih banyak), tapi gap +524 (+43,5%) jauh melewati batas 5%, jadi tetap tidak sehat; 15 Des gap +1.010 (+72,5%) juga tidak sehat. Gap yang terlalu besar biasanya berarti ada part yang tidak tercatat di salah satu sisi, misalnya finishing lupa mencatat atau tally CIL terlewat.</p><p>Coba hitung sendiri pakai <b>Kalkulator CIL/FI</b> di samping, atau ketik: <i>gap cil 1205 fi 1729</i>.</p>",
  follow:["Kenapa gap bisa besar?","Cara isi form FI?","Target defect berapa?"]},
 
 {id:"gapcause",keys:["gap besar","kenapa gap","penyebab gap","tidak tercatat","lupa catat","lupa mencatat","finishing lupa"],
  title:"Penyebab gap besar",
- html:"<p>Penyebab gap yang sudah terkonfirmasi di GIIC B:</p><ul><li><b>Finishing lupa mencatat</b> — part sudah direpair/dikirim tapi tidak masuk catatan, jadi FI lebih besar dari CIL.</li><li><b>Conveyor menumpuk (pileup)</b> di meja CIL — checker keteteran dan tally terlewat.</li><li>Part CIL lebih besar dari FI → ada part yang berhenti di tengah / belum sampai FI.</li></ul><p>Kalau gap menumpuk di satu part (mis. 3RD, RB, FR 5H), telusuri part itu dulu per shift — di situlah bocornya.</p>",
+ html:"<p>Arah gap yang benar: <b>defect FI sama/lebih banyak dari CIL</b>, dengan selisih di bawah 5% CIL. Penyebab gap tidak sehat yang sudah terkonfirmasi di GIIC B:</p><ul><li><b>FI jauh lebih banyak dari CIL (selisih 5% atau lebih)</b> — <b>finishing lupa mencatat</b> part yang sudah direpair/dikirim, atau tally CIL terlewat, jadi banyak defect baru tercatat di FI.</li><li><b>Conveyor menumpuk (pileup)</b> di meja CIL — checker keteteran dan tally terlewat.</li><li><b>CIL lebih banyak dari FI (kebalik, tidak sehat)</b> — ada part defect tercatat di CIL yang berhenti di tengah / belum sampai FI, atau tally FI-nya terlewat. Seharusnya FI yang sama/lebih banyak, bukan CIL.</li></ul><p>Kalau gap menumpuk di satu part (mis. 3RD, RB, FR 5H), telusuri part itu dulu per shift — di situlah bocornya.</p>",
  follow:["Gap sehat itu berapa?","Conveyor menumpuk, solusinya?","Eskalasi ke siapa?"]},
 
 {id:"formfi",keys:["isi form fi","cara isi fi","form fi","pengisian fi","ok tanpa repair","ok no repair","ok repair","rumus fi","hitung ok"],
@@ -384,13 +384,18 @@ function fmt(n){return n.toLocaleString("id-ID")}
 function pct1(n){return n.toFixed(1).replace(".",",")+"%"}
 function pct2(n){return n.toFixed(2).replace(".",",")+"%"}
 function fmtBatas(n){return (Math.round(n*10)/10).toLocaleString("id-ID",{maximumFractionDigits:1})}
+/* Arah gap yang benar: defect FI sama/lebih banyak dari CIL.
+   Sehat = FI >= CIL dan selisihnya di bawah 5% CIL.
+   CIL lebih banyak dari FI = kebalik = tidak sehat, berapapun selisihnya.
+   FI melebihi CIL 5% atau lebih juga tidak sehat (banyak defect tidak tertally di CIL). */
+function gapSehat(cil,fi){return cil>0?(fi>=cil&&(fi-cil)/cil*100<5):fi===0}
 
 /* Penjelasan hasil hitung: arti tiap angka + tindakan, memakai angka yang diisi */
 function explainHtml(cil,fi,nc,out,qty,oktr,qtyDerived){
   if(qty==null&&oktr!=null){qty=oktr+fi;qtyDerived=true}
   var gap=fi-cil;
   var gapPct=cil>0?Math.abs(gap)/cil*100:0;
-  var sehat=cil>0?gapPct<5:fi===0;
+  var sehat=gapSehat(cil,fi);
   var batas=cil*0.05;
   var defectPct=(qty&&qty>0)?fi/qty*100:null;
   var mismatch=(qty!=null&&oktr!=null&&!qtyDerived&&oktr+fi!==qty);
@@ -398,15 +403,17 @@ function explainHtml(cil,fi,nc,out,qty,oktr,qtyDerived){
   var items=[],actions=[];
 
   if(gap>0){
-    items.push("<b>Gap +"+fmt(gap)+" pcs artinya</b> defect yang tercatat di FI ("+fmt(fi)+" pcs) lebih banyak "+fmt(gap)+" pcs daripada yang tercatat di CIL ("+fmt(cil)+" pcs). Berarti ada <b>"+fmt(gap)+" pcs defect yang tidak tertally di CIL</b>, atau baru ketahuan setelah masuk finishing/FI. Yang perlu dicek: tally CIL per mold dan per Jam (apakah ada yang terlewat, misalnya saat conveyor menumpuk dan checker keteteran), catatan finishing, dan apakah defect-nya baru terlihat setelah repair/sortir.");
+    items.push("<b>Gap +"+fmt(gap)+" pcs artinya</b> defect yang tercatat di FI ("+fmt(fi)+" pcs) lebih banyak "+fmt(gap)+" pcs daripada yang tercatat di CIL ("+fmt(cil)+" pcs). <b>Arahnya sudah benar</b> — defect di FI memang seharusnya sama/lebih banyak dari CIL, karena FI pemeriksaan akhir. Berarti ada <b>"+fmt(gap)+" pcs defect yang tidak tertally di CIL</b>, atau baru ketahuan setelah masuk finishing/FI."+(sehat?" Selisihnya masih kecil, jadi wajar.":" Tapi selisihnya terlalu besar (lihat batas 5% di bawah), jadi tetap tidak sehat. Yang perlu dicek: tally CIL per mold dan per Jam (apakah ada yang terlewat, misalnya saat conveyor menumpuk dan checker keteteran), catatan finishing, dan apakah defect-nya baru terlihat setelah repair/sortir."));
   }else if(gap<0){
-    items.push("<b>Gap "+fmt(gap)+" pcs artinya</b> defect yang tercatat di CIL ("+fmt(cil)+" pcs) lebih banyak "+fmt(Math.abs(gap))+" pcs daripada yang tercatat di FI ("+fmt(fi)+" pcs). Berarti ada <b>"+fmt(Math.abs(gap))+" pcs defect CIL yang belum tercatat/sampai di FI</b>. Yang perlu dicek: apakah part-nya masih di finishing/repair, belum masuk FI, atau tally FI-nya yang terlewat.");
+    items.push("<b>Gap "+fmt(gap)+" pcs artinya kebalik:</b> defect yang tercatat di CIL ("+fmt(cil)+" pcs) lebih banyak "+fmt(Math.abs(gap))+" pcs daripada yang tercatat di FI ("+fmt(fi)+" pcs). <b>Seharusnya defect di FI yang sama/lebih banyak dari CIL, bukan CIL yang lebih banyak</b> — jadi ini <b>tidak sehat</b>. Berarti ada <b>"+fmt(Math.abs(gap))+" pcs defect CIL yang belum tercatat/sampai di FI</b>. Yang perlu dicek: apakah part-nya masih di finishing/repair, belum masuk FI, atau tally FI-nya yang terlewat.");
   }else{
-    items.push("<b>Gap 0 artinya</b> defect tercatat di CIL dan FI sama persis ("+fmt(cil)+" pcs) — pencatatan dua sisi nyambung, tidak ada defect yang hilang di tengah.");
+    items.push("<b>Gap 0 artinya</b> defect tercatat di CIL dan FI sama persis ("+fmt(cil)+" pcs) — arahnya benar (FI tidak kurang dari CIL) dan pencatatan dua sisi nyambung, tidak ada defect yang hilang di tengah.");
   }
 
-  if(cil>0){
-    items.push("<b>Kenapa statusnya "+(sehat?"SEHAT":"TIDAK SEHAT")+":</b> batas sehat adalah selisih di bawah 5% dari total CIL, yaitu di bawah "+fmtBatas(batas)+" pcs (5% × "+fmt(cil)+"). Selisih kali ini "+fmt(Math.abs(gap))+" pcs = "+pct1(gapPct)+" dari CIL, jadi "+(sehat?"masih di bawah batas":"sudah melewati batas")+". Catatan: persen sehat saja belum cukup — selisihnya juga harus menyebar rata di semua part, tidak menumpuk di satu part/shift.");
+  if(cil>0&&gap<0){
+    items.push("<b>Kenapa statusnya TIDAK SEHAT:</b> arahnya kebalik — CIL ("+fmt(cil)+" pcs) lebih banyak dari FI ("+fmt(fi)+" pcs), padahal yang benar defect FI sama/lebih banyak dari CIL. Jadi walau selisihnya "+fmt(Math.abs(gap))+" pcs = "+pct1(gapPct)+" dari CIL, tetap tidak sehat karena arahnya salah. Batas 5% (di bawah "+fmtBatas(batas)+" pcs) hanya berlaku untuk kelebihan defect FI di atas CIL, bukan untuk CIL yang lebih banyak.");
+  }else if(cil>0){
+    items.push("<b>Kenapa statusnya "+(sehat?"SEHAT":"TIDAK SEHAT")+":</b> arahnya sudah benar (FI sama/lebih banyak dari CIL), dan batas sehatnya selisih di bawah 5% dari total CIL, yaitu di bawah "+fmtBatas(batas)+" pcs (5% × "+fmt(cil)+"). Selisih kali ini "+fmt(Math.abs(gap))+" pcs = "+pct1(gapPct)+" dari CIL, jadi "+(sehat?"masih di bawah batas":"sudah melewati batas — FI memang lebih banyak, tapi terlalu jauh, artinya banyak defect yang tidak tertally di CIL")+". Catatan: persen sehat saja belum cukup — selisihnya juga harus menyebar rata di semua part, tidak menumpuk di satu part/shift.");
   }else{
     items.push("<b>Total defect CIL terisi 0</b>, jadi persen gap tidak bisa dihitung dari CIL. Cek lagi apakah memang tidak ada defect di CIL, atau angkanya belum terisi.");
   }
@@ -448,7 +455,9 @@ function explainHtml(cil,fi,nc,out,qty,oktr,qtyDerived){
   if(mismatch||fiMelebihiQty){
     actions.push("<b>Betulkan dulu angka yang belum nyambung</b> — samakan CIL, Defect FI, OK Tanpa Repair, dan Qty Check dengan form kertas/tally per Jam sebelum angka ini dipakai untuk laporan.");
   }
-  if(!sehat){
+  if(!sehat&&gap<0){
+    actions.push("<b>Karena arahnya kebalik (CIL lebih banyak dari FI), telusuri "+fmt(Math.abs(gap))+" pcs defect CIL yang belum sampai/tercatat di FI</b> per part, mold, dan shift/Jam — cek apakah part-nya masih di finishing/repair atau tally FI terlewat. Laporkan hasilnya ke <b>Kasie/Foreman</b> dengan menyebut part + mold + qty + shift/Jam.");
+  }else if(!sehat){
     actions.push("<b>Telusuri selisih "+fmt(Math.abs(gap))+" pcs itu per part, mold, dan shift/Jam</b> — cari part dengan selisih terbesar, lalu cek tally CIL, catatan finishing, dan tally FI di Jam tersebut. Laporkan hasilnya ke <b>Kasie/Foreman</b> dengan menyebut part + mold + qty + shift/Jam.");
   }
   if(defectPct!=null&&defectPct>5){
@@ -471,7 +480,7 @@ function explainHtml(cil,fi,nc,out,qty,oktr,qtyDerived){
 }
 function calcHtml(cil,fi,nc,out,qty,oktr){
   var gap=fi-cil, gapPct=cil?Math.abs(gap)/cil*100:0;
-  var sehat=cil>0?gapPct<5:fi===0;
+  var sehat=gapSehat(cil,fi);
   var qtyDerived=false;
   if(qty==null&&oktr!=null){qty=oktr+fi;qtyDerived=true}
   var rows="<tr><td>Gap (FI − CIL)</td><td>"+(gap>0?"+":"")+fmt(gap)+" pcs ("+gapPct.toFixed(1).replace(".",",")+"%)</td></tr>";
@@ -492,8 +501,10 @@ function calcHtml(cil,fi,nc,out,qty,oktr){
   }
   if(out!=null)rows+="<tr><td>Outflow (memo, tidak dikurang)</td><td>"+fmt(out)+" pcs</td></tr>";
   var verdict=sehat
-    ?"<div class='alert green'><b>Gap SEHAT</b> — di bawah 5% dari total CIL. Pastikan juga selisihnya menyebar rata, tidak menumpuk di satu part/shift.</div>"
-    :"<div class='alert red'><b>Gap TIDAK SEHAT</b> — 5% atau lebih dari total CIL. Telusuri part dengan selisih terbesar per shift; penyebab umum: finishing lupa mencatat atau tally CIL terlewat saat conveyor menumpuk.</div>";
+    ?"<div class='alert green'><b>Gap SEHAT</b> — defect FI sama/lebih banyak dari CIL dan selisihnya di bawah 5% dari total CIL. Pastikan juga selisihnya menyebar rata, tidak menumpuk di satu part/shift.</div>"
+    :(gap<0
+      ?"<div class='alert red'><b>Gap TIDAK SEHAT — kebalik.</b> Defect CIL lebih banyak dari FI, padahal yang benar FI sama/lebih banyak dari CIL. Telusuri defect CIL yang belum sampai/tercatat di FI per part dan shift.</div>"
+      :"<div class='alert red'><b>Gap TIDAK SEHAT</b> — arahnya benar (FI lebih banyak dari CIL), tapi selisihnya 5% atau lebih dari total CIL, terlalu jauh. Telusuri part dengan selisih terbesar per shift; penyebab umum: finishing lupa mencatat atau tally CIL terlewat saat conveyor menumpuk.</div>");
   return "<p>Hasil hitung defect CIL <b>"+fmt(cil)+"</b> vs defect FI <b>"+fmt(fi)+"</b>:</p><table>"+rows+"</table>"+verdict
     +explainHtml(cil,fi,nc,out,qty,oktr,qtyDerived);
 }
@@ -537,7 +548,7 @@ document.getElementById("calcBtn").addEventListener("click",function(){
   if(cil==null||fi==null){box.innerHTML="Isi dulu <b>Total defect CIL</b> dan <b>Defect FI (OK Repair + NC)</b>.";return}
   var qtyDerived=false;
   if(qty==null&&okTR!=null){qty=okTR+fi;qtyDerived=true}
-  var gap=fi-cil,gapPct=cil?Math.abs(gap)/cil*100:0,sehat=cil>0?gapPct<5:fi===0;
+  var gap=fi-cil,gapPct=cil?Math.abs(gap)/cil*100:0,sehat=gapSehat(cil,fi);
   box.className="result show "+(sehat?"ok":"bad");
   var rows="<tr><td>Gap (FI − CIL)</td><td>"+(gap>0?"+":"")+fmt(gap)+" ("+gapPct.toFixed(1).replace(".",",")+"%)</td></tr>";
   if(qty){
