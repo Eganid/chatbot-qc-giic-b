@@ -164,7 +164,7 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
       <p class="sub">Buat member ngitung <b>per part saja</b> — isi defect <b>satu part</b>, bukan total semua part. Gap = defect FI − defect CIL, dan <b>FI harus di atas CIL</b>. Patokannya per part: <b>Gap Sehat</b> beda sampai <b>30 pcs</b>, <b>Gap Standar</b> patokan <b>50 pcs</b> (beda 31–69 pcs), <b>Gap Tidak Sehat</b> beda <b>70 pcs ke atas</b>. Kalau FI sama dengan CIL atau CIL yang lebih besar (kebalik), itu juga <b>tidak sehat</b>. Persen defect <b>tidak</b> dihitung di sini, itu di kalkulator bawah.</p>
       <div class="row">
         <div><label for="gapCil">Defect CIL per part (pcs)</label><input id="gapCil" inputmode="numeric" placeholder="cth: 120"></div>
-        <div><label for="gapFi">Defect FI per part (OK Repair + NC) (pcs)</label><input id="gapFi" inputmode="numeric" placeholder="cth: 150" aria-label="Defect FI per part untuk hitung gap (pcs)"></div>
+        <div><label for="gapFi">Defect FI per part (OK Repair / NC) (pcs)</label><input id="gapFi" inputmode="numeric" placeholder="cth: 150" aria-label="Defect FI per part untuk hitung gap (pcs)"></div>
       </div>
       <button class="btn btn-primary" id="gapBtn" type="button">Hitung Gap</button>
       <div class="result" id="gapResult" role="status"></div>
@@ -174,7 +174,7 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
       <span class="calc-tag">Kalkulator 2 · Defect saja</span>
       <h2>Kalkulator Defect FI</h2>
       <p class="sub">Khusus hitung <b>persen defect FI</b> dari Qty Check — target <b>≤4,5%</b>, di atas <b>5% wajib lapor</b> ke Kasie &amp; Foreman. Gap <b>tidak</b> dihitung di sini. OK Tanpa Repair dan Qty Check saling mengisi — isi salah satu saja juga bisa. Outflow hanya memo, tidak dikurang.</p>
-      <div><label for="defFi">Defect FI (OK Repair + NC) (pcs)</label><input id="defFi" inputmode="numeric" placeholder="cth: 1729" aria-label="Defect FI untuk hitung persen defect (pcs)"></div>
+      <div><label for="defFi">Defect FI (OK Repair / NC) (pcs)</label><input id="defFi" inputmode="numeric" placeholder="cth: 1729" aria-label="Defect FI untuk hitung persen defect (pcs)"></div>
       <div class="row">
         <div><label for="defOkTanpaRepair">OK Tanpa Repair (pcs)</label><input id="defOkTanpaRepair" inputmode="numeric" placeholder="cth: 2159"></div>
         <div><label for="defQty">Qty Check FI (pcs)</label><input id="defQty" inputmode="numeric" placeholder="cth: 3888"></div>
@@ -256,7 +256,7 @@ var KB=[
 
 {id:"gap",keys:["gap","selisih cil","sehat","tidak sehat","gap standar","standar"],
  title:"Gap CIL vs FI",
- html:"<p><b>Gap</b> = selisih defect tercatat di <b>FI</b> (OK Repair + NC) dikurangi defect tercatat di <b>CIL</b> — bukan vs Qty Check. Hitungannya <b>per part</b>, buat member ngitung satu part saja, bukan total semua part.</p><p><b>Arah yang benar: defect di FI di atas CIL</b>, karena FI pemeriksaan akhir dan finishing menemukan defect tambahan. <b>Bukan</b> CIL yang harus lebih banyak.</p><div class='formula'>Gap per part = defect FI (OK Repair + NC) − defect CIL</div><div class='alert green'><b>1. GAP SEHAT:</b> FI di atas CIL dengan beda sampai <b>30 pcs per part</b>.</div><div class='alert amber'><b>2. GAP STANDAR:</b> beda <b>31–69 pcs per part</b>, patokan standarnya <b>50 pcs</b> — masih standar, tapi waspada jangan sampai naik ke 70.</div><div class='alert red'><b>3. GAP TIDAK SEHAT:</b> beda <b>70 pcs per part ke atas</b>. FI sama dengan CIL atau CIL yang lebih besar (kebalik) juga <b>tidak sehat</b>, karena FI harus di atas CIL.</div><p>Contoh per part: CIL 120 dan FI 150 → gap +30, <b>sehat</b>. CIL 120 dan FI 170 → gap +50, <b>standar</b>. CIL 120 dan FI 190 → gap +70, <b>tidak sehat</b>. Patokannya beda <b>pcs per part</b>, bukan persen dan bukan total semua part.</p><p>Coba hitung sendiri pakai <b>Kalkulator Gap CIL/FI</b> di samping (khusus gap per part, terpisah dari kalkulator defect), atau ketik: <i>gap cil 120 fi 150</i>.</p>",
+ html:"<p><b>Gap</b> = selisih defect tercatat di <b>FI</b> (OK Repair / NC) dikurangi defect tercatat di <b>CIL</b> — bukan vs Qty Check. Hitungannya <b>per part</b>, buat member ngitung satu part saja, bukan total semua part.</p><p><b>Arah yang benar: defect di FI di atas CIL</b>, karena FI pemeriksaan akhir dan finishing menemukan defect tambahan. <b>Bukan</b> CIL yang harus lebih banyak.</p><div class='formula'>Gap per part = defect FI (OK Repair / NC) − defect CIL</div><div class='alert green'><b>1. GAP SEHAT:</b> FI di atas CIL dengan beda sampai <b>30 pcs per part</b>.</div><div class='alert amber'><b>2. GAP STANDAR:</b> beda <b>31–69 pcs per part</b>, patokan standarnya <b>50 pcs</b> — masih standar, tapi waspada jangan sampai naik ke 70.</div><div class='alert red'><b>3. GAP TIDAK SEHAT:</b> beda <b>70 pcs per part ke atas</b>. FI sama dengan CIL atau CIL yang lebih besar (kebalik) juga <b>tidak sehat</b>, karena FI harus di atas CIL.</div><p>Contoh per part: CIL 120 dan FI 150 → gap +30, <b>sehat</b>. CIL 120 dan FI 170 → gap +50, <b>standar</b>. CIL 120 dan FI 190 → gap +70, <b>tidak sehat</b>. Patokannya beda <b>pcs per part</b>, bukan persen dan bukan total semua part.</p><p>Coba hitung sendiri pakai <b>Kalkulator Gap CIL/FI</b> di samping (khusus gap per part, terpisah dari kalkulator defect), atau ketik: <i>gap cil 120 fi 150</i>.</p>",
  follow:["Kenapa gap bisa besar?","Cara isi form FI?","Target defect berapa?"]},
 
 {id:"gapcause",keys:["gap besar","kenapa gap","penyebab gap","tidak tercatat","lupa catat","lupa mencatat","finishing lupa"],
@@ -281,7 +281,7 @@ var KB=[
 
 {id:"qtycheck",keys:["qty check","quantity check","total check"],
  title:"Qty Check",
- html:"<p><b>Qty Check</b> adalah total part yang diperiksa di FI (Inspection 2) — angka totalnya dari FI, sedangkan rincian defect-nya dari tally CIL.</p><div class='formula'>Total Qty OK = Qty Check − NC<br>OK Tanpa Repair = Qty Check − CIL</div><p>Di tally FI, Qty Check terhitung otomatis dari OK Tanpa Repair + OK Repair + NC.</p>",
+ html:"<p><b>Qty Check</b> adalah total part yang diperiksa di FI (Inspection 2) — angka totalnya dari FI, sedangkan rincian defect-nya dari tally CIL.</p><div class='formula'>Total Qty OK = Qty Check − NC<br>OK Tanpa Repair = Qty Check − CIL</div><p>Di tally FI, Qty Check terhitung otomatis dari OK Tanpa Repair + OK Repair / NC.</p>",
  follow:["Cara isi form FI?","Beda CIL dan FI?"]},
 
 {id:"andon",keys:["andon","papan angka","kartu angka","display"],
@@ -471,18 +471,18 @@ function explainDefectHtml(fi,nc,out,qty,oktr,qtyDerived){
 
   if(defectPct!=null){
     if(defectPct>5){
-      items.push("<b>Defect FI "+pct2(defectPct)+" artinya</b> dari "+fmt(qty)+" pcs yang diperiksa di FI (Qty Check), "+fmt(fi)+" pcs di antaranya defect (OK Repair + NC). Angka ini <b>di atas target defect 4,5%</b> dan sudah melewati batas 5%, jadi <b>wajib lapor ke Kasie &amp; Foreman</b>.");
+      items.push("<b>Defect FI "+pct2(defectPct)+" artinya</b> dari "+fmt(qty)+" pcs yang diperiksa di FI (Qty Check), "+fmt(fi)+" pcs di antaranya defect (OK Repair / NC). Angka ini <b>di atas target defect 4,5%</b> dan sudah melewati batas 5%, jadi <b>wajib lapor ke Kasie &amp; Foreman</b>.");
     }else if(defectPct>4.5){
-      items.push("<b>Defect FI "+pct2(defectPct)+" artinya</b> dari "+fmt(qty)+" pcs Qty Check, "+fmt(fi)+" pcs defect (OK Repair + NC). Ini <b>di atas target 4,5%</b>, walaupun belum melewati batas wajib lapor 5% — tetap harus dipantau ketat dan dilaporkan kalau berulang.");
+      items.push("<b>Defect FI "+pct2(defectPct)+" artinya</b> dari "+fmt(qty)+" pcs Qty Check, "+fmt(fi)+" pcs defect (OK Repair / NC). Ini <b>di atas target 4,5%</b>, walaupun belum melewati batas wajib lapor 5% — tetap harus dipantau ketat dan dilaporkan kalau berulang.");
     }else{
-      items.push("<b>Defect FI "+pct2(defectPct)+" artinya</b> dari "+fmt(qty)+" pcs Qty Check, "+fmt(fi)+" pcs defect (OK Repair + NC). Ini <b>masih di dalam target defect 4,5%</b>.");
+      items.push("<b>Defect FI "+pct2(defectPct)+" artinya</b> dari "+fmt(qty)+" pcs Qty Check, "+fmt(fi)+" pcs defect (OK Repair / NC). Ini <b>masih di dalam target defect 4,5%</b>.");
     }
   }else{
     items.push("<b>Persen defect FI belum bisa dihitung</b> karena Qty Check dan OK Tanpa Repair belum diisi. Isi salah satu saja: Qty Check adalah total part yang diperiksa di FI, OK Tanpa Repair adalah part yang lolos OK langsung tanpa repair — yang satu akan dihitung dari yang lain.");
   }
 
   if(mismatch){
-    items.push("<b>Angka belum nyambung:</b> OK Tanpa Repair ("+fmt(oktr)+") + Defect FI ("+fmt(fi)+") = "+fmt(oktr+fi)+", tapi Qty Check diisi "+fmt(qty)+", selisih "+fmt(Math.abs(qty-oktr-fi))+" pcs. Padahal rumusnya <b>Qty Check = OK Tanpa Repair + Defect FI (OK Repair + NC)</b>, jadi salah satu angka pasti salah isi. Kalau OK Tanpa Repair dan Defect FI yang benar, Qty Check seharusnya "+fmt(oktr+fi)+". Kalau Qty Check dan Defect FI yang benar, OK Tanpa Repair seharusnya "+fmt(qty-fi)+"."+(qty-fi<0?" Angka terakhir itu negatif, artinya Defect FI-nya sendiri sudah melebihi Qty Check — itu tidak mungkin, jadi pasti ada angka yang keliru.":"")+" Cek form kertas/tally per Jam untuk tahu angka mana yang salah — jangan dipaksa nyambung di laporan.");
+    items.push("<b>Angka belum nyambung:</b> OK Tanpa Repair ("+fmt(oktr)+") + Defect FI ("+fmt(fi)+") = "+fmt(oktr+fi)+", tapi Qty Check diisi "+fmt(qty)+", selisih "+fmt(Math.abs(qty-oktr-fi))+" pcs. Padahal rumusnya <b>Qty Check = OK Tanpa Repair + Defect FI (OK Repair / NC)</b>, jadi salah satu angka pasti salah isi. Kalau OK Tanpa Repair dan Defect FI yang benar, Qty Check seharusnya "+fmt(oktr+fi)+". Kalau Qty Check dan Defect FI yang benar, OK Tanpa Repair seharusnya "+fmt(qty-fi)+"."+(qty-fi<0?" Angka terakhir itu negatif, artinya Defect FI-nya sendiri sudah melebihi Qty Check — itu tidak mungkin, jadi pasti ada angka yang keliru.":"")+" Cek form kertas/tally per Jam untuk tahu angka mana yang salah — jangan dipaksa nyambung di laporan.");
   }else if(qtyDerived){
     items.push("<b>Qty Check "+fmt(qty)+" pcs adalah hasil hitung</b> dari OK Tanpa Repair ("+fmt(oktr)+") + Defect FI ("+fmt(fi)+"), karena kolom Qty Check tidak diisi. OK Tanpa Repair "+fmt(oktr)+" pcs artinya part sebanyak itu lolos OK langsung tanpa repair.");
   }else if(qty!=null&&oktr!=null){
@@ -529,7 +529,7 @@ function explainDefectHtml(fi,nc,out,qty,oktr,qtyDerived){
 function gapRowsHtml(cil,fi){
   var gap=fi-cil;
   return "<table><tr><td>Defect CIL per part</td><td>"+fmt(cil)+" pcs</td></tr>"
-    +"<tr><td>Defect FI per part (OK Repair + NC)</td><td>"+fmt(fi)+" pcs</td></tr>"
+    +"<tr><td>Defect FI per part (OK Repair / NC)</td><td>"+fmt(fi)+" pcs</td></tr>"
     +"<tr><td>Gap per part (FI − CIL)</td><td>"+(gap>0?"+":"")+fmt(gap)+" pcs</td></tr>"
     +"<tr><td>Patokan per part</td><td>Sehat ≤30 · Standar 50 · Tidak sehat ≥70</td></tr></table>";
 }
@@ -546,7 +546,7 @@ function gapVerdictHtml(cil,fi){
 function defectRowsHtml(fi,nc,out,qty,oktr){
   var qtyDerived=false;
   if(qty==null&&oktr!=null){qty=oktr+fi;qtyDerived=true}
-  var rows="<tr><td>Defect FI (OK Repair + NC)</td><td>"+fmt(fi)+" pcs</td></tr>";
+  var rows="<tr><td>Defect FI (OK Repair / NC)</td><td>"+fmt(fi)+" pcs</td></tr>";
   if(qty){
     var defectPct=fi/qty*100;
     rows+="<tr><td>Qty Check FI"+(qtyDerived?" (OK Tanpa Repair + Defect FI)":"")+"</td><td>"+fmt(qty)+" pcs</td></tr>"
@@ -623,7 +623,7 @@ document.getElementById("gapBtn").addEventListener("click",function(){
   var cil=num("gapCil"),fi=num("gapFi");
   var box=document.getElementById("gapResult");
   box.className="result show warn";
-  if(cil==null||fi==null){box.innerHTML="Isi dulu <b>Defect CIL per part</b> dan <b>Defect FI per part (OK Repair + NC)</b> — satu part saja.";return}
+  if(cil==null||fi==null){box.innerHTML="Isi dulu <b>Defect CIL per part</b> dan <b>Defect FI per part (OK Repair / NC)</b> — satu part saja.";return}
   var kategori=gapKategori(cil,fi);
   box.className="result show "+(kategori==="sehat"?"ok":kategori==="standar"?"warn":"bad");
   box.innerHTML="<b class='big'>Gap "+gapLabel(kategori)+"</b>"
@@ -635,7 +635,7 @@ document.getElementById("defBtn").addEventListener("click",function(){
   var fi=num("defFi"),okTR=num("defOkTanpaRepair"),qty=num("defQty"),outflow=num("defOutflow");
   var box=document.getElementById("defResult");
   box.className="result show warn";
-  if(fi==null){box.innerHTML="Isi dulu <b>Defect FI (OK Repair + NC)</b>.";return}
+  if(fi==null){box.innerHTML="Isi dulu <b>Defect FI (OK Repair / NC)</b>.";return}
   if(qty==null&&okTR==null){box.innerHTML="Isi <b>Qty Check FI</b> atau <b>OK Tanpa Repair</b> (salah satu saja bisa) supaya persen defect-nya keluar.";return}
   var qtyEff=(qty!=null?qty:okTR+fi);
   var defectPct=qtyEff>0?fi/qtyEff*100:0;
