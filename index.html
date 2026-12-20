@@ -145,15 +145,16 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
 
     <section class="card calc">
       <h2>Kalkulator CIL / FI</h2>
-      <p class="sub">Hitung gap, status sehat/tidak, persen defect FI, dan OK Tanpa Repair.</p>
+      <p class="sub">Hitung gap, status sehat/tidak, dan persen defect FI. OK Tanpa Repair dan Qty Check saling mengisi — isi salah satu saja juga bisa.</p>
       <div class="row">
         <div><label for="inCil">Total defect CIL (pcs)</label><input id="inCil" inputmode="numeric" placeholder="cth: 1205"></div>
         <div><label for="inFi">Defect FI (OK Repair + NC) (pcs)</label><input id="inFi" inputmode="numeric" placeholder="cth: 1729"></div>
       </div>
       <div class="row">
+        <div><label for="inOkTanpaRepair">OK Tanpa Repair (pcs)</label><input id="inOkTanpaRepair" inputmode="numeric" placeholder="cth: 2159"></div>
         <div><label for="inQty">Qty Check FI (pcs)</label><input id="inQty" inputmode="numeric" placeholder="cth: 3888"></div>
-        <div><label for="inOutflow">Outflow (pcs)</label><input id="inOutflow" inputmode="numeric" placeholder="cth: 195"></div>
       </div>
+      <div><label for="inOutflow">Outflow (pcs)</label><input id="inOutflow" inputmode="numeric" placeholder="cth: 195"></div>
       <button class="btn btn-primary" id="calcBtn" type="button">Hitung</button>
       <div class="result" id="calcResult" role="status"></div>
     </section>
@@ -366,20 +367,29 @@ function parseNumbers(text){
     fi:grab(/\bfi\D{0,6}(\d+)/),
     nc:grab(/\bnc\D{0,6}(\d+)/),
     out:grab(/outflow\D{0,6}(\d+)/),
+    oktr:grab(/ok tanpa repair\D{0,6}(\d+)/),
     qty:grab(/qty ?check\D{0,6}(\d+)/)
   };
 }
 function fmt(n){return n.toLocaleString("id-ID")}
-function calcHtml(cil,fi,nc,out,qty){
+function calcHtml(cil,fi,nc,out,qty,oktr){
   var gap=fi-cil, gapPct=cil?Math.abs(gap)/cil*100:0;
   var sehat=gapPct<5;
+  var qtyDerived=false;
+  if(qty==null&&oktr!=null){qty=oktr+fi;qtyDerived=true}
   var rows="<tr><td>Gap (FI − CIL)</td><td>"+(gap>0?"+":"")+fmt(gap)+" pcs ("+gapPct.toFixed(1).replace(".",",")+"%)</td></tr>";
+  if(qty){
+    var defectPct=fi/qty*100;
+    rows+="<tr><td>OK Tanpa Repair"+(oktr==null?" (Qty Check − defect FI)":"")+"</td><td>"+fmt(oktr!=null?oktr:qty-fi)+" pcs</td></tr>";
+    if(qtyDerived)rows+="<tr><td>Qty Check FI (OK Tanpa Repair + defect FI)</td><td>"+fmt(qty)+" pcs</td></tr>";
+    rows+="<tr><td>Defect FI % dari Qty Check (target ≤4,5%)</td><td>"+defectPct.toFixed(2).replace(".",",")+"%"+(defectPct>5?" — di atas 5%, wajib lapor ke Kasie & Foreman!":"")+"</td></tr>";
+    if(oktr!=null&&!qtyDerived&&oktr+fi!==qty)rows+="<tr><td colspan='2'><b>Angka belum nyambung: OK Tanpa Repair + defect FI = "+fmt(oktr+fi)+", tapi Qty Check "+fmt(qty)+" (selisih "+fmt(Math.abs(qty-oktr-fi))+"). Cek lagi angkanya.</b></td></tr>";
+  }
   if(nc!=null){
     rows+="<tr><td>OK Repair (defect FI − NC)</td><td>"+fmt(fi-nc)+" pcs</td></tr>";
     if(qty){
       var ncPct=nc/qty*100;
       rows+="<tr><td>NC % dari Qty Check</td><td>"+ncPct.toFixed(2).replace(".",",")+"%"+(ncPct>5?" — di atas 5%, wajib lapor ke Kasie & Foreman + cek line bersama!":ncPct>=5?" — ≥5%, cek line bersama!":ncPct>4.5?" — di atas target 4,5%":" — dalam target")+"</td></tr>";
-      rows+="<tr><td>OK Tanpa Repair (Qty Check − defect FI)</td><td>"+fmt(qty-fi)+" pcs</td></tr>";
       rows+="<tr><td>Total Qty OK (Qty Check − NC)</td><td>"+fmt(qty-nc)+" pcs</td></tr>";
     }
   }
@@ -395,7 +405,7 @@ function ask(text){
   addMsg("<p>"+esc(text)+"</p>","user");
   var nums=parseNumbers(text);
   if(nums.cil!=null&&nums.fi!=null){
-    botReply(calcHtml(nums.cil,nums.fi,nums.nc,nums.out,nums.qty),
+    botReply(calcHtml(nums.cil,nums.fi,nums.nc,nums.out,nums.qty,nums.oktr),
       ["Kenapa gap bisa besar?","Cara isi form FI?"]);
     return;
   }
@@ -423,18 +433,22 @@ QUICK.forEach(function(q){
 /* ---------- calculator ---------- */
 function num(id){var v=document.getElementById(id).value.replace(/[^\d]/g,"");return v?parseInt(v,10):null}
 document.getElementById("calcBtn").addEventListener("click",function(){
-  var cil=num("inCil"),fi=num("inFi"),qty=num("inQty"),outflow=num("inOutflow");
+  var cil=num("inCil"),fi=num("inFi"),okTR=num("inOkTanpaRepair"),qty=num("inQty"),outflow=num("inOutflow");
   var box=document.getElementById("calcResult");
   box.className="result show warn";
   if(cil==null||fi==null){box.innerHTML="Isi dulu <b>Total defect CIL</b> dan <b>Defect FI (OK Repair + NC)</b>.";return}
+  var qtyDerived=false;
+  if(qty==null&&okTR!=null){qty=okTR+fi;qtyDerived=true}
   var gap=fi-cil,gapPct=cil?Math.abs(gap)/cil*100:0,sehat=gapPct<5;
   box.className="result show "+(sehat?"ok":"bad");
   var rows="<tr><td>Gap (FI − CIL)</td><td>"+(gap>0?"+":"")+fmt(gap)+" ("+gapPct.toFixed(1).replace(".",",")+"%)</td></tr>";
   if(qty){
     var defectPct=fi/qty*100;
     rows+="<tr><td>Defect FI % dari Qty Check (target ≤4,5%)</td><td>"+defectPct.toFixed(2).replace(".",",")+"%</td></tr>"
-      +"<tr><td>OK Tanpa Repair (Qty Check − Defect FI)</td><td>"+fmt(qty-fi)+"</td></tr>";
+      +"<tr><td>OK Tanpa Repair"+(okTR==null?" (Qty Check − Defect FI)":"")+"</td><td>"+fmt(okTR!=null?okTR:qty-fi)+"</td></tr>"
+      +(qtyDerived?"<tr><td>Qty Check FI (OK Tanpa Repair + Defect FI)</td><td>"+fmt(qty)+"</td></tr>":"");
     if(defectPct>5)rows+="<tr><td colspan='2'><b>Temuan defect di atas 5% → wajib lapor ke Kasie &amp; Foreman.</b></td></tr>";
+    if(okTR!=null&&!qtyDerived&&okTR+fi!==qty)rows+="<tr><td colspan='2'><b>Angka belum nyambung: OK Tanpa Repair + Defect FI = "+fmt(okTR+fi)+", tapi Qty Check diisi "+fmt(qty)+" (selisih "+fmt(Math.abs(qty-okTR-fi))+"). Cek lagi angkanya.</b></td></tr>";
   }
   if(outflow!=null){
     rows+="<tr><td>Outflow (memo, tidak dikurang)</td><td>"+fmt(outflow)+"</td></tr>";
