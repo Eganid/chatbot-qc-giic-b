@@ -32,9 +32,10 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
 .mono{font-family:"IBM Plex Mono",monospace}
 
 /* layout */
-.app{max-width:1240px;margin:0 auto;padding:14px 14px 0;display:grid;grid-template-columns:330px 1fr;gap:14px;height:100dvh;max-height:100dvh}
+.app{max-width:1240px;margin:0 auto;padding:14px 14px 0;display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;height:100dvh;max-height:100dvh}
 @media(max-width:860px){.app{display:flex;flex-direction:column;height:auto;max-height:none;padding:10px 10px 0}.chatwrap{order:-1}}
 .side>*{flex:none}
+.side,.chatwrap,.card,.calc .row>div{min-width:0}
 
 /* sidebar */
 .side{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding-bottom:14px;scrollbar-width:thin}
@@ -46,7 +47,7 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
 .banner p{margin:0;color:#c7dcf5;font-size:.94rem;line-height:1.45;max-width:26ch}
 .status-row{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
 .stat{flex:1;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px}
-.stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.02rem}
+.stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.02rem;overflow-wrap:anywhere}
 .stat span{font-size:.72rem;color:#bcd4f2;text-transform:uppercase;letter-spacing:.06em}
 
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
@@ -67,14 +68,14 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
 .calc-defect .calc-tag{background:var(--orange-bg);color:var(--orange)}
 @media (prefers-color-scheme:dark){.calc-gap .calc-tag{color:#bcd4f2}}
 .calc label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin:10px 0 4px}
-.calc input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);padding:8px 12px;font-family:"IBM Plex Mono",monospace;font-size:1rem}
+.calc input{width:100%;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);padding:8px 12px;font-family:"IBM Plex Mono",monospace;font-size:1rem}
 .calc input:focus{outline:2px solid var(--blue);outline-offset:1px}
 .calc .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn{border:0;border-radius:11px;padding:10px 16px;font-weight:700;min-height:44px}
 .btn-primary{background:var(--orange);color:#fff;width:100%;margin-top:14px}
 .btn-primary:hover{filter:brightness(1.06)}
 .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.result{margin-top:12px;border-radius:12px;padding:12px;display:none;font-size:.92rem;line-height:1.55}
+.result{margin-top:12px;border-radius:12px;padding:12px;display:none;font-size:.92rem;line-height:1.55;overflow-wrap:anywhere;word-break:break-word}
 .result.show{display:block}
 .result.ok{background:var(--green-bg);border:1px solid var(--green)}
 .result.bad{background:var(--red-bg);border:1px solid var(--red)}
@@ -82,8 +83,8 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
 .result b.big{font-family:"Barlow Condensed",sans-serif;font-size:1.35rem;text-transform:uppercase}
 .result table{width:100%;border-collapse:collapse;margin-top:6px;table-layout:fixed}
 .result td{padding:3px 0;vertical-align:top;overflow-wrap:anywhere}
-.result td:last-child{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap;width:45%}
-.result td.note{text-align:left;font-family:inherit;font-weight:600;white-space:normal;width:auto;padding-top:8px}
+.result td:last-child{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:normal;overflow-wrap:anywhere;width:42%}
+.result td.note{text-align:left;font-family:inherit;font-weight:600;white-space:normal;overflow-wrap:anywhere;width:auto;padding-top:8px}
 .explain{margin-top:12px;padding-top:10px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 25%,transparent);text-align:left}
 .explain h3{font-size:1.08rem;text-transform:uppercase;margin:10px 0 5px}
 .explain h3:first-child{margin-top:0}
@@ -111,11 +112,13 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
 .msg p{margin:0 0 8px}.msg p:last-child{margin-bottom:0}
 .msg ul,.msg ol{margin:4px 0 8px;padding-left:20px}
 .msg li{margin:3px 0}
-.msg .formula{background:var(--sky2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:"IBM Plex Mono",monospace;font-size:.88rem;margin:8px 0;line-height:1.7}
+.msg .formula{background:var(--sky2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:"IBM Plex Mono",monospace;font-size:.88rem;margin:8px 0;line-height:1.7;overflow-wrap:anywhere}
 .msg .alert{border-radius:10px;padding:9px 12px;margin:8px 0}
 .msg .alert.red{background:var(--red-bg)} .msg .alert.green{background:var(--green-bg)} .msg .alert.amber{background:var(--amber-bg)}
-.msg table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem}
-.msg th,.msg td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.msg table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem;table-layout:fixed}
+.msg th,.msg td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.msg td:last-child{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.msg td.note{text-align:left;font-family:inherit}
 .msg th{background:var(--sky)}
 .followups{display:flex;flex-wrap:wrap;gap:7px;align-self:flex-start;max-width:92%}
 .chip{border:1px solid var(--blue);color:var(--blue);background:var(--sky2);border-radius:99px;padding:7px 13px;font-size:.86rem;font-weight:600;min-height:36px}
@@ -135,6 +138,22 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
 .send:hover{background:var(--navy2)}
 .hint{padding:0 16px 10px;color:var(--muted);font-size:.78rem;margin:0}
 @media(max-width:620px){.msg{max-width:90%}.banner h1{font-size:1.8rem}.send{padding:0 15px}}
+.formula-line{font-family:"IBM Plex Mono",monospace;font-weight:600;background:rgba(255,255,255,.45);border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:10px;padding:8px 11px;margin:8px 0 4px;overflow-wrap:anywhere;line-height:1.6}
+@media (prefers-color-scheme:dark){.formula-line{background:rgba(0,0,0,.25)}}
+.gauge{margin:12px 2px 2px}
+.gauge-track{position:relative;display:flex;height:14px;border-radius:99px;overflow:hidden;border:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.gauge-track i{display:block;height:100%}
+.gauge .z-ok{background:#22c55e}.gauge .z-warn{background:#f59e0b}.gauge .z-bad{background:#ef4444}
+.gauge-marker{position:absolute;top:-3px;width:4px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-50%);box-shadow:0 0 0 2px var(--panel)}
+.gauge-labels{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:4px;font-family:"IBM Plex Mono",monospace}
+.gauge-cap{font-size:.78rem;color:var(--muted);margin-top:2px}
+.calc-actions{display:flex;gap:9px;margin-top:14px}
+.calc-actions .btn-primary{margin-top:0;flex:1}
+.result-actions{margin-top:12px}
+.btn-copy{background:var(--navy);color:#fff;width:100%}
+@media (prefers-color-scheme:dark){.btn-copy{background:var(--blue)}}
+.jump{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 12px}
+.jump button{border:1px solid var(--blue);color:var(--blue);background:var(--sky2);border-radius:99px;padding:7px 13px;font-size:.86rem;font-weight:700;min-height:38px}
 </style>
 </head>
 <body>
@@ -158,29 +177,29 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
       <div class="topic-grid" id="topics"></div>
     </section>
 
-    <section class="card calc calc-gap">
+    <section class="card calc calc-gap" id="calcGapCard">
       <span class="calc-tag">Kalkulator 1 · Gap saja · Per part</span>
       <h2>Kalkulator Gap CIL / FI</h2>
       <p class="sub">Buat member ngitung <b>per part saja</b> — isi defect <b>satu part</b>, bukan total semua part. Gap = defect FI − defect CIL, dan <b>FI harus di atas CIL</b>. Patokannya per part: <b>Gap Sehat</b> beda sampai <b>30 pcs</b>, <b>Gap Standar</b> patokan <b>50 pcs</b> (beda 31–69 pcs), <b>Gap Tidak Sehat</b> beda <b>70 pcs ke atas</b>. Kalau FI sama dengan CIL atau CIL yang lebih besar (kebalik), itu juga <b>tidak sehat</b>. Persen defect <b>tidak</b> dihitung di sini, itu di kalkulator bawah.</p>
       <div class="row">
-        <div><label for="gapCil">Defect CIL per part (pcs)</label><input id="gapCil" inputmode="numeric" placeholder="cth: 120"></div>
-        <div><label for="gapFi">Defect FI per part (OK Repair / NC) (pcs)</label><input id="gapFi" inputmode="numeric" placeholder="cth: 150" aria-label="Defect FI per part untuk hitung gap (pcs)"></div>
+        <div><label for="gapCil">Defect CIL per part (pcs)</label><input id="gapCil" inputmode="numeric" autocomplete="off" placeholder="cth: 120"></div>
+        <div><label for="gapFi">Defect FI per part (OK Repair / NC) (pcs)</label><input id="gapFi" inputmode="numeric" autocomplete="off" placeholder="cth: 150" aria-label="Defect FI per part untuk hitung gap (pcs)"></div>
       </div>
-      <button class="btn btn-primary" id="gapBtn" type="button">Hitung Gap</button>
+      <div class="calc-actions"><button class="btn btn-primary" id="gapBtn" type="button">Hitung Gap</button><button class="btn btn-ghost" id="gapClear" type="button">Bersihkan</button></div>
       <div class="result" id="gapResult" role="status"></div>
     </section>
 
-    <section class="card calc calc-defect">
+    <section class="card calc calc-defect" id="calcDefectCard">
       <span class="calc-tag">Kalkulator 2 · Defect saja</span>
       <h2>Kalkulator Defect FI</h2>
-      <p class="sub">Khusus hitung <b>persen defect FI</b> dari Qty Check — target <b>≤4,5%</b>, di atas <b>5% wajib lapor</b> ke Kasie &amp; Foreman. Gap <b>tidak</b> dihitung di sini. OK Tanpa Repair dan Qty Check saling mengisi — isi salah satu saja juga bisa. Outflow hanya memo, tidak dikurang.</p>
-      <div><label for="defFi">Defect FI (OK Repair / NC) (pcs)</label><input id="defFi" inputmode="numeric" placeholder="cth: 1729" aria-label="Defect FI untuk hitung persen defect (pcs)"></div>
+      <p class="sub">Khusus hitung <b>persen defect FI</b> — rumusnya <b>Defect FI ÷ Qty Check × 100%</b>. Ini persen defect FI, <b>bukan rasio NC</b>, jadi NC <b>tidak perlu diisi</b> di kalkulator ini. Target <b>≤4,5%</b>, di atas <b>5% wajib lapor</b> ke Kasie &amp; Foreman. Gap <b>tidak</b> dihitung di sini. OK Tanpa Repair dan Qty Check saling mengisi — isi salah satu saja juga bisa. Outflow hanya memo, tidak dikurang.</p>
+      <div><label for="defFi">Defect FI (OK Repair / NC) (pcs)</label><input id="defFi" inputmode="numeric" autocomplete="off" placeholder="cth: 1729" aria-label="Defect FI untuk hitung persen defect (pcs)"></div>
       <div class="row">
-        <div><label for="defOkTanpaRepair">OK Tanpa Repair (pcs)</label><input id="defOkTanpaRepair" inputmode="numeric" placeholder="cth: 2159"></div>
-        <div><label for="defQty">Qty Check FI (pcs)</label><input id="defQty" inputmode="numeric" placeholder="cth: 3888"></div>
+        <div><label for="defOkTanpaRepair">OK Tanpa Repair (pcs)</label><input id="defOkTanpaRepair" inputmode="numeric" autocomplete="off" placeholder="cth: 2159"></div>
+        <div><label for="defQty">Qty Check FI (pcs)</label><input id="defQty" inputmode="numeric" autocomplete="off" placeholder="cth: 3888"></div>
       </div>
-      <div><label for="defOutflow">Outflow (pcs) — memo</label><input id="defOutflow" inputmode="numeric" placeholder="cth: 195"></div>
-      <button class="btn btn-primary" id="defBtn" type="button">Hitung Defect</button>
+      <div><label for="defOutflow">Outflow (pcs) — memo</label><input id="defOutflow" inputmode="numeric" autocomplete="off" placeholder="cth: 195"></div>
+      <div class="calc-actions"><button class="btn btn-primary" id="defBtn" type="button">Hitung Defect</button><button class="btn btn-ghost" id="defClear" type="button">Bersihkan</button></div>
       <div class="result" id="defResult" role="status"></div>
     </section>
 
@@ -213,7 +232,8 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
       <input id="input" type="text" autocomplete="off" placeholder="Tanya di sini… cth: kenapa keropos?" aria-label="Ketik pertanyaan">
       <button class="send" type="submit">Kirim</button>
     </form>
-    <p class="hint">Bisa juga ketik angka langsung, cth: “gap cil 120 fi 150” (per part).</p>
+    <p class="hint">Bisa juga ketik angka langsung, cth: “gap cil 120 fi 150” (per part) atau “defect fi 1729 qty check 3888”.</p>
+    <div class="jump"><button type="button" data-jump="calcGapCard">Kalkulator Gap ↓</button><button type="button" data-jump="calcDefectCard">Kalkulator Defect ↓</button></div>
   </main>
 </div>
 
@@ -278,6 +298,11 @@ var KB=[
  title:"NC dan target defect",
  html:"<p><b>NC</b> = part yang tidak bisa direpair / dinyatakan tidak OK. Persennya:</p><div class='formula'>NC % = NC ÷ Qty Check × 100%</div><ul><li><b>Target defect: 4,5%</b> (turun dari 5%).</li><li><b>NC ≥ 5%</b> → wajib <b>cek line bersama</b> QC + Produksi.</li><li>Temuan defect <b>di atas 5%</b> → <b>wajib lapor ke Kasie &amp; Foreman</b>.</li><li>Defect temuan <b>≥ 100 pcs/hari</b> → buat <b>laporan formal</b> tembusan atasan.</li></ul><p>Hitung cepat pakai <b>Kalkulator Defect FI</b> di samping (khusus persen defect, terpisah dari kalkulator gap).</p>",
  follow:["Cara isi form FI?","Kapan mold di-HOLD?","Eskalasi ke siapa?"]},
+
+{id:"rumusdefect",keys:["rasio nc","ratio nc","rumus defect","rumus persen defect","persen defect dari mana","hitung persen defect","defect fi %","rumus nc"],
+ title:"Rumus persen defect FI",
+ html:"<p>Persen yang keluar di <b>Kalkulator Defect FI</b> adalah <b>persen defect FI</b>, bukan rasio NC. Rumusnya:</p><div class='formula'>Defect FI % = Defect FI (OK Repair / NC) ÷ Qty Check × 100%</div><p>Contoh: defect FI 1.729 pcs dan Qty Check 3.888 pcs → 1.729 ÷ 3.888 × 100% = <b>44,47%</b>. Artinya 44,47% dari part yang diperiksa di FI adalah defect (OK Repair / NC).</p><p><b>Rasio NC itu hitungan lain:</b> NC % = NC ÷ Qty Check × 100%. NC tidak perlu diisi di kalkulator defect, karena yang dihitung di sana persen defect FI-nya. Target defect <b>≤4,5%</b>; temuan defect <b>di atas 5%</b> wajib lapor ke Kasie &amp; Foreman.</p>",
+ follow:["Target defect berapa?","Cara isi form FI?","Gap sehat itu berapa?"]},
 
 {id:"qtycheck",keys:["qty check","quantity check","total check"],
  title:"Qty Check",
@@ -393,7 +418,7 @@ function parseNumbers(text){
     nc:grab(/\bnc\D{0,6}(\d+)/),
     out:grab(/outflow\D{0,6}(\d+)/),
     oktr:grab(/ok tanpa repair\D{0,6}(\d+)/),
-    qty:grab(/qty ?check\D{0,6}(\d+)/)
+    qty:grab(/qty(?: ?check)?\D{0,6}(\d+)/)
   };
 }
 function fmt(n){return n.toLocaleString("id-ID")}
@@ -525,13 +550,44 @@ function explainDefectHtml(fi,nc,out,qty,oktr,qtyDerived){
     +"<h3>Tindakan</h3><ol><li>"+actions.join("</li><li>")+"</li></ol></div>";
 }
 
+/* Rumus dengan angka yang diisi, supaya asal hasilnya jelas */
+function gapFormulaHtml(cil,fi){
+  var gap=fi-cil;
+  return "<div class='formula-line'>Rumus gap per part: "+fmt(fi)+" (FI) − "+fmt(cil)+" (CIL) = "+(gap>0?"+":"")+fmt(gap)+" pcs</div>";
+}
+function defectFormulaHtml(fi,qty){
+  if(!qty)return "";
+  return "<div class='formula-line'>Rumus persen defect FI: "+fmt(fi)+" ÷ "+fmt(qty)+" × 100% = "+pct2(fi/qty*100)+"<br>Ini persen defect FI, bukan rasio NC.</div>";
+}
+/* Skala visual gap per part: 0–30 sehat, 31–69 standar, 70+ tidak sehat (skala sampai 90) */
+function gapGaugeHtml(cil,fi){
+  var gap=fi-cil,pos=Math.max(0,Math.min(gap,90))/90*100;
+  var cap=gap<0?"Penanda di 0: gap kebalik ("+fmt(gap)+" pcs), FI harus di atas CIL."
+    :gap===0?"Penanda di 0: FI sama dengan CIL, padahal FI harus di atas CIL."
+    :"Penanda menunjukkan beda +"+fmt(gap)+" pcs per part"+(gap>90?" (di luar skala 90)":"")+".";
+  return "<div class='gauge' aria-hidden='true'><div class='gauge-track'>"
+    +"<i class='z-ok' style='width:33.3%'></i><i class='z-warn' style='width:44.4%'></i><i class='z-bad' style='width:22.3%'></i>"
+    +"<span class='gauge-marker' style='left:"+pos+"%'></span></div>"
+    +"<div class='gauge-labels'><span>0</span><span>30 sehat</span><span>70 tidak sehat</span><span>90+</span></div>"
+    +"<div class='gauge-cap'>"+cap+" Zona kuning = standar (patokan 50).</div></div>";
+}
+/* Skala visual persen defect: target ≤4,5%, wajib lapor >5% (skala sampai 10%) */
+function defectGaugeHtml(pct){
+  var pos=Math.max(0,Math.min(pct,10))/10*100;
+  return "<div class='gauge' aria-hidden='true'><div class='gauge-track'>"
+    +"<i class='z-ok' style='width:45%'></i><i class='z-warn' style='width:5%'></i><i class='z-bad' style='width:50%'></i>"
+    +"<span class='gauge-marker' style='left:"+pos+"%'></span></div>"
+    +"<div class='gauge-labels'><span>0%</span><span>4,5% target</span><span>5% wajib lapor</span><span>10%+</span></div>"
+    +"<div class='gauge-cap'>Penanda menunjukkan "+pct2(pct)+(pct>10?" (di luar skala 10%)":"")+".</div></div>";
+}
+
 /* Hasil GAP saja (dipakai kalkulator gap & chat) */
 function gapRowsHtml(cil,fi){
   var gap=fi-cil;
   return "<table><tr><td>Defect CIL per part</td><td>"+fmt(cil)+" pcs</td></tr>"
     +"<tr><td>Defect FI per part (OK Repair / NC)</td><td>"+fmt(fi)+" pcs</td></tr>"
     +"<tr><td>Gap per part (FI − CIL)</td><td>"+(gap>0?"+":"")+fmt(gap)+" pcs</td></tr>"
-    +"<tr><td>Patokan per part</td><td>Sehat ≤30 · Standar 50 · Tidak sehat ≥70</td></tr></table>";
+    +"<tr><td>Patokan per part (sehat / standar / tidak sehat)</td><td>30 / 50 / 70 pcs</td></tr></table>";
 }
 function gapVerdictHtml(cil,fi){
   var gap=fi-cil, kategori=gapKategori(cil,fi);
@@ -552,11 +608,11 @@ function defectRowsHtml(fi,nc,out,qty,oktr){
     rows+="<tr><td>Qty Check FI"+(qtyDerived?" (OK Tanpa Repair + Defect FI)":"")+"</td><td>"+fmt(qty)+" pcs</td></tr>"
       +"<tr><td>OK Tanpa Repair"+(oktr==null?" (Qty Check − Defect FI)":"")+"</td><td>"+fmt(oktr!=null?oktr:qty-fi)+" pcs</td></tr>"
       +"<tr><td>Defect FI % dari Qty Check (target ≤4,5%)</td><td>"+pct2(defectPct)+"</td></tr>";
-    if(defectPct>5)rows+="<tr><td colspan='2'><b>Temuan defect di atas 5% → wajib lapor ke Kasie &amp; Foreman.</b></td></tr>";
-    else if(defectPct>4.5)rows+="<tr><td colspan='2'><b>Di atas target 4,5%</b> — pantau ketat, laporkan kalau berulang.</td></tr>";
-    if(oktr!=null&&!qtyDerived&&oktr+fi!==qty)rows+="<tr><td colspan='2'><b>Angka belum nyambung: OK Tanpa Repair + Defect FI = "+fmt(oktr+fi)+", tapi Qty Check "+fmt(qty)+" (selisih "+fmt(Math.abs(qty-oktr-fi))+"). Cek lagi angkanya.</b></td></tr>";
+    if(defectPct>5)rows+="<tr><td class='note' colspan='2'><b>Temuan defect di atas 5% → wajib lapor ke Kasie &amp; Foreman.</b></td></tr>";
+    else if(defectPct>4.5)rows+="<tr><td class='note' colspan='2'><b>Di atas target 4,5%</b> — pantau ketat, laporkan kalau berulang.</td></tr>";
+    if(oktr!=null&&!qtyDerived&&oktr+fi!==qty)rows+="<tr><td class='note' colspan='2'><b>Angka belum nyambung: OK Tanpa Repair + Defect FI = "+fmt(oktr+fi)+", tapi Qty Check "+fmt(qty)+" (selisih "+fmt(Math.abs(qty-oktr-fi))+"). Cek lagi angkanya.</b></td></tr>";
   }else{
-    rows+="<tr><td colspan='2'><b>Persen defect belum keluar</b> — isi Qty Check atau OK Tanpa Repair.</td></tr>";
+    rows+="<tr><td class='note' colspan='2'><b>Persen defect belum keluar</b> — isi Qty Check atau OK Tanpa Repair.</td></tr>";
   }
   if(nc!=null){
     rows+="<tr><td>OK Repair (Defect FI − NC)</td><td>"+fmt(fi-nc)+" pcs</td></tr>";
@@ -568,7 +624,7 @@ function defectRowsHtml(fi,nc,out,qty,oktr){
   }
   if(out!=null){
     rows+="<tr><td>Outflow (memo, tidak dikurang)</td><td>"+fmt(out)+" pcs</td></tr>";
-    if(out>0)rows+="<tr><td colspan='2'><b>Ada outflow → sortir ulang + penjelasan tertulis.</b></td></tr>";
+    if(out>0)rows+="<tr><td class='note' colspan='2'><b>Ada outflow → sortir ulang + penjelasan tertulis.</b></td></tr>";
   }
   return "<table>"+rows+"</table>";
 }
@@ -576,10 +632,11 @@ function defectRowsHtml(fi,nc,out,qty,oktr){
 /* Chat angka: dua hitungan dipisah jelas, tidak dicampur */
 function calcHtml(cil,fi,nc,out,qty,oktr){
   var html="<p><b>1) GAP CIL / FI PER PART</b> — selisih defect CIL vs FI untuk satu part (sehat ≤30, standar patokan 50, tidak sehat ≥70 pcs):</p>"
-    +gapRowsHtml(cil,fi)+gapVerdictHtml(cil,fi)+explainGapHtml(cil,fi);
+    +gapFormulaHtml(cil,fi)+gapGaugeHtml(cil,fi)+gapRowsHtml(cil,fi)+gapVerdictHtml(cil,fi)+explainGapHtml(cil,fi);
   if(qty!=null||oktr!=null||nc!=null||out!=null){
+    var qtyEff2=(qty!=null?qty:(oktr!=null?oktr+fi:null));
     html+="<p style='margin-top:14px'><b>2) DEFECT FI</b> — persen defect dari Qty Check (hitungan terpisah dari gap):</p>"
-      +defectRowsHtml(fi,nc,out,qty,oktr)+explainDefectHtml(fi,nc,out,qty,oktr,false);
+      +defectFormulaHtml(fi,qtyEff2)+(qtyEff2?defectGaugeHtml(fi/qtyEff2*100):"")+defectRowsHtml(fi,nc,out,qty,oktr)+explainDefectHtml(fi,nc,out,qty,oktr,false);
   }else{
     html+="<p style='margin-top:14px'>Itu hitungan <b>gap per part</b> saja. Untuk <b>persen defect FI</b> (hitungan terpisah), pakai <b>Kalkulator Defect FI</b> di samping, atau ketik sekalian Qty Check-nya, cth: <i>gap cil "+fmt(cil)+" fi "+fmt(fi)+" qty check 3888</i>.</p>";
   }
@@ -592,6 +649,15 @@ function ask(text){
   if(nums.cil!=null&&nums.fi!=null){
     botReply(calcHtml(nums.cil,nums.fi,nums.nc,nums.out,nums.qty,nums.oktr),
       ["Kenapa gap bisa besar?","Cara isi form FI?"]);
+    return;
+  }
+  if(nums.fi!=null&&(nums.qty!=null||nums.oktr!=null)){
+    var qtyEff3=(nums.qty!=null?nums.qty:nums.oktr+nums.fi);
+    botReply("<p><b>DEFECT FI</b> — persen defect dari Qty Check (hitungan terpisah dari gap):</p>"
+      +defectFormulaHtml(nums.fi,qtyEff3)+defectGaugeHtml(nums.fi/qtyEff3*100)
+      +defectRowsHtml(nums.fi,nums.nc,nums.out,nums.qty,nums.oktr)
+      +explainDefectHtml(nums.fi,nums.nc,nums.out,nums.qty,nums.oktr,false),
+      ["Rumus persen defect dari mana?","Cara isi form FI?","Gap sehat itu berapa?"]);
     return;
   }
   var item=findAnswer(text);
@@ -618,32 +684,93 @@ QUICK.forEach(function(q){
 /* ---------- calculators: gap dan defect dipisah ---------- */
 function num(id){var v=document.getElementById(id).value.replace(/[^\d]/g,"");return v?parseInt(v,10):null}
 
-/* 1) Kalkulator Gap saja (per part) */
-document.getElementById("gapBtn").addEventListener("click",function(){
-  var cil=num("gapCil"),fi=num("gapFi");
-  var box=document.getElementById("gapResult");
-  box.className="result show warn";
-  if(cil==null||fi==null){box.innerHTML="Isi dulu <b>Defect CIL per part</b> dan <b>Defect FI per part (OK Repair / NC)</b> — satu part saja.";return}
-  var kategori=gapKategori(cil,fi);
+/* 1) Kalkulator Gap saja (per part) — hitung langsung saat mengetik */
+var lastGapText="",lastDefectText="";
+function copyBtn(kind){return "<div class='result-actions'><button class='btn btn-copy' type='button' data-copy='"+kind+"'>Salin hasil buat laporan</button></div>"}
+function renderGap(fromButton){
+  var cil=num("gapCil"),fi=num("gapFi"),box=document.getElementById("gapResult");
+  if(cil==null||fi==null){
+    if(fromButton){box.className="result show warn";box.innerHTML="Isi dulu <b>Defect CIL per part</b> dan <b>Defect FI per part (OK Repair / NC)</b> — satu part saja, angkanya dalam pcs."}
+    return;
+  }
+  var kategori=gapKategori(cil,fi),gap=fi-cil;
   box.className="result show "+(kategori==="sehat"?"ok":kategori==="standar"?"warn":"bad");
-  box.innerHTML="<b class='big'>Gap "+gapLabel(kategori)+"</b>"
-    +gapRowsHtml(cil,fi)+explainGapHtml(cil,fi);
-});
+  box.innerHTML="<b class='big'>Gap "+gapLabel(kategori)+" · "+(gap>0?"+":"")+fmt(gap)+" pcs</b>"
+    +gapFormulaHtml(cil,fi)+gapGaugeHtml(cil,fi)+gapRowsHtml(cil,fi)+explainGapHtml(cil,fi)+copyBtn("gap");
+  lastGapText="GAP "+gapLabel(kategori).toUpperCase()+" (per part)\n"
+    +"Defect CIL per part: "+fmt(cil)+" pcs\nDefect FI per part (OK Repair / NC): "+fmt(fi)+" pcs\n"
+    +"Gap (FI - CIL): "+(gap>0?"+":"")+fmt(gap)+" pcs\n"
+    +"Patokan per part: sehat beda sampai 30 pcs, standar patokan 50 pcs (31-69), tidak sehat 70 pcs ke atas / FI tidak di atas CIL.";
+  if(fromButton)box.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
 
-/* 2) Kalkulator Defect FI saja */
-document.getElementById("defBtn").addEventListener("click",function(){
+/* 2) Kalkulator Defect FI saja — hitung langsung saat mengetik */
+function renderDefect(fromButton){
   var fi=num("defFi"),okTR=num("defOkTanpaRepair"),qty=num("defQty"),outflow=num("defOutflow");
   var box=document.getElementById("defResult");
-  box.className="result show warn";
-  if(fi==null){box.innerHTML="Isi dulu <b>Defect FI (OK Repair / NC)</b>.";return}
-  if(qty==null&&okTR==null){box.innerHTML="Isi <b>Qty Check FI</b> atau <b>OK Tanpa Repair</b> (salah satu saja bisa) supaya persen defect-nya keluar.";return}
+  if(fi==null){
+    if(fromButton){box.className="result show warn";box.innerHTML="Isi dulu <b>Defect FI (OK Repair / NC)</b> dalam pcs."}
+    return;
+  }
+  if(qty==null&&okTR==null){
+    if(fromButton){box.className="result show warn";box.innerHTML="Isi <b>Qty Check FI</b> atau <b>OK Tanpa Repair</b> (salah satu saja bisa) supaya persen defect-nya keluar. Rumusnya: <b>Defect FI ÷ Qty Check × 100%</b>."}
+    return;
+  }
   var qtyEff=(qty!=null?qty:okTR+fi);
   var defectPct=qtyEff>0?fi/qtyEff*100:0;
   var mismatch=(qty!=null&&okTR!=null&&okTR+fi!==qty);
   box.className="result show "+(mismatch||defectPct>5?"bad":defectPct>4.5?"warn":"ok");
   box.innerHTML="<b class='big'>Defect FI "+pct2(defectPct)+"</b>"
+    +defectFormulaHtml(fi,qtyEff)+defectGaugeHtml(defectPct)
     +defectRowsHtml(fi,null,outflow,qty,okTR)
-    +explainDefectHtml(fi,null,outflow,qty,okTR,false);
+    +explainDefectHtml(fi,null,outflow,qty,okTR,false)+copyBtn("defect");
+  lastDefectText="DEFECT FI "+pct2(defectPct)+"\n"
+    +"Rumus: "+fmt(fi)+" / "+fmt(qtyEff)+" x 100% = "+pct2(defectPct)+" (persen defect FI, bukan rasio NC)\n"
+    +"Defect FI (OK Repair / NC): "+fmt(fi)+" pcs\nQty Check FI: "+fmt(qtyEff)+" pcs\n"
+    +"OK Tanpa Repair: "+fmt(okTR!=null?okTR:qtyEff-fi)+" pcs\n"
+    +(outflow!=null?"Outflow (memo, tidak dikurang): "+fmt(outflow)+" pcs\n":"")
+    +"Target defect <=4,5%; di atas 5% wajib lapor ke Kasie & Foreman."
+    +(mismatch?"\nCATATAN: angka belum nyambung, OK Tanpa Repair + Defect FI = "+fmt(okTR+fi)+" tapi Qty Check "+fmt(qty)+"." :"");
+  if(fromButton)box.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+document.getElementById("gapBtn").addEventListener("click",function(){renderGap(true)});
+document.getElementById("defBtn").addEventListener("click",function(){renderDefect(true)});
+["gapCil","gapFi"].forEach(function(id){
+  var el=document.getElementById(id);
+  el.addEventListener("input",function(){renderGap(false)});
+  el.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();renderGap(true)}});
+  el.addEventListener("blur",function(){var v=num(id);if(v!=null)el.value=fmt(v)});
+});
+["defFi","defOkTanpaRepair","defQty","defOutflow"].forEach(function(id){
+  var el=document.getElementById(id);
+  el.addEventListener("input",function(){renderDefect(false)});
+  el.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();renderDefect(true)}});
+  el.addEventListener("blur",function(){var v=num(id);if(v!=null)el.value=fmt(v)});
+});
+function clearCalc(ids,resultId){
+  ids.forEach(function(id){document.getElementById(id).value=""});
+  var box=document.getElementById(resultId);box.className="result";box.innerHTML="";
+  document.getElementById(ids[0]).focus();
+}
+document.getElementById("gapClear").addEventListener("click",function(){clearCalc(["gapCil","gapFi"],"gapResult")});
+document.getElementById("defClear").addEventListener("click",function(){clearCalc(["defFi","defOkTanpaRepair","defQty","defOutflow"],"defResult")});
+document.addEventListener("click",function(e){
+  var jump=e.target.closest("[data-jump]");
+  if(jump){var card=document.getElementById(jump.getAttribute("data-jump"));
+    if(card){card.scrollIntoView({behavior:"smooth",block:"start"});
+      var first=card.querySelector("input");if(first)setTimeout(function(){first.focus({preventScroll:true})},450);}
+    return;}
+  var btn=e.target.closest("[data-copy]");if(!btn)return;
+  var text=btn.getAttribute("data-copy")==="gap"?lastGapText:lastDefectText;
+  function done(){var old=btn.textContent;btn.textContent="Tersalin — tinggal tempel di laporan/WA";setTimeout(function(){btn.textContent=old},2200)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}
+  else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done()}catch(err){btn.textContent="Gagal menyalin — catat manual ya"}
+    ta.remove();
+  }
 });
 /* ---------- composer / reset / greeting ---------- */
 document.getElementById("composer").addEventListener("submit",function(e){
