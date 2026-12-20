@@ -215,7 +215,7 @@ var KB=[
 
 {id:"rusty",keys:["rusty","karat","stay karat","berkarat"],
  title:"Rusty stay",
- html:"<p>Issue <b>rusty (karat) pada stay 2ND dan 3RD</b>. Tindakan sortir:</p><ol><li>Sortir 100% di <b>Finishing Good, komponen, dan NKS</b>.</li><li>Part rusty <b>ditahan (HOLD), tidak boleh dikirim</b>.</li><li>Cari dan periksa penyebab karatnya.</li><li>Hanya part yang dinyatakan <b>OK oleh QC</b> yang boleh jalan/kirim.</li></ol><p>Catat qty rusty hasil sortir per part supaya bisa dilaporkan ke Leader.</p>",
+ html:"<p>Issue <b>rusty (karat) pada stay 2ND dan 3RD</b>. Tindakan sortir:</p><ol><li>Sortir 100% di <b>Finishing Good, komponen, dan NKS</b>.</li><li>Part rusty <b>ditahan (HOLD), tidak boleh dikirim</b>.</li><li>Cari dan periksa penyebab karatnya.</li><li>Hanya part yang dinyatakan <b>OK oleh QC</b> yang boleh jalan/kirim.</li></ol><p>Catat qty rusty hasil sortir per part supaya bisa dilaporkan ke Kasie/Foreman.</p>",
  follow:["Aturan HOLD?","Cara sortir ulang di Finishing Good?","Eskalasi ke siapa?"]},
 
 {id:"cilfi",keys:["beda cil","cil dan fi","cil fi","inspection 1","inspection 2","apa itu cil","apa itu fi","cil itu","fi itu"],
@@ -258,9 +258,9 @@ var KB=[
  html:"<p><b>Andon manual</b> di depan meja checker (30 × 32 cm) menampilkan angka <b>OK dan NC Repair per Jam</b>, supaya kondisi line kelihatan sekilas oleh semua orang.</p><ul><li>Perbarui kartu angka <b>setiap Jam</b> (Jam 1–4 dan OT) mengikuti tally FI.</li><li>Kartu angka dicetak A3 landscape, ukuran kartu ±81 × 62 mm, satu ukuran untuk semua kantong.</li><li>Alat checker (stempel, tinta, spidol &amp; pulpen) di wadah impraboard hijau kanan atas meja.</li></ul><p>Angka andon harus sama dengan tally — kalau beda, yang dibetulkan andon-nya, bukan tally-nya.</p>",
  follow:["Tally FI per Jam bagaimana?","Cara isi form FI?"]},
 
-{id:"tally",keys:["tally","jam 1","per jam","checker siapa","siapa checker","rizki","wahyu","diki","apri"],
+{id:"tally",keys:["tally","jam 1","per jam","checker siapa","siapa checker"],
  title:"Tally FI dan checker",
- html:"<p><b>Tally FI</b> dicatat per <b>Jam 1–4 dan OT</b> dengan kolom: OK No Repair, OK Repair, dan Outflow — Qty Check terhitung otomatis. Delapan part dicatat terpisah.</p><p>Checker FI: <b>Rizki, Wahyu, Diki, Apri</b>. Leader QC: <b>James (bos)</b>; atasan langsung: <b>Leo (Foreman)</b>.</p><p>Di CIL, tally defect dicatat <b>per mold</b> dan selalu sebutkan <b>nama part</b> di samping mold-nya, jangan mold saja.</p>",
+ html:"<p><b>Tally FI</b> dicatat per <b>Jam 1–4 dan OT</b> dengan kolom: OK No Repair, OK Repair, dan Outflow — Qty Check terhitung otomatis. Delapan part dicatat terpisah.</p><p>Checker FI mencatat tally tiap Jam dan memperbarui angka andon.</p><p>Di CIL, tally defect dicatat <b>per mold</b> dan selalu sebutkan <b>nama part</b> di samping mold-nya, jangan mold saja.</p>",
  follow:["Cara isi form FI?","Andon itu apa?","Cara baca tally CIL?"]},
 
 {id:"tallycil",keys:["baca tally cil","tally cil","tally per mold"],
@@ -278,10 +278,15 @@ var KB=[
  html:"<p>Aturan QC terhadap Produksi:</p><ul><li>QC yang memutuskan status <b>OK / OK Repair / NC / HOLD</b> berdasarkan data CIL/FI.</li><li>Part <b>HOLD</b> hanya boleh dilepas dengan <b>rilis tertulis dari QC</b>.</li><li>Produksi <b>tidak boleh</b> mengubah keputusan QC sepihak.</li><li>Defect sama <b>2 shift di mold yang sama</b> → mold <b>HOLD</b> sampai dicek <b>MTC Mold</b>.</li><li><b>NC ≥ 5%</b> → cek line bersama. Ada <b>outflow</b> → sortir ulang + penjelasan tertulis.</li><li>Defect <b>≥ 100 pcs/hari</b> → laporan formal tembusan atasan.</li></ul>",
  follow:["Eskalasi ke siapa?","Target defect berapa?"]},
 
-{id:"eskalasi",keys:["eskalasi","lapor ke siapa","atasan","leo","leader","bos siapa"],
+{id:"eskalasi",keys:["eskalasi","lapor ke siapa","atasan","kasie","foreman","kassea","kaselse","temuan berulang"],
  title:"Eskalasi",
- html:"<p>Jalur eskalasi QC GIIC B:</p><ol><li>Temuan di line → <b>Leader QC (James)</b>, di Jam yang sama untuk defect berulang.</li><li>Laporan formal &amp; eskalasi → <b>Leo (Foreman)</b>, atasan langsung Leader.</li><li>Defect ditemukan di customer → beri tahu <b>Tim Incoming</b> supaya part yang sama dicek dan ditahan di incoming goods.</li></ol><p>Saat melapor, selalu sertakan: <b>part + mold + qty + shift/Jam</b>. Angka tanpa part dan mold sulit ditindaklanjuti.</p>",
- follow:["Aturan HOLD?","Gap sehat itu berapa?"]},
+ html:"<p>Jalur eskalasi QC GIIC B:</p><ol><li>Temuan di line <b>jika berulang</b> → lapor ke <b>Kasie/Foreman</b>, di Jam yang sama.</li><li>Menemukan <b>NG</b> di line → pakai metode <b>SCW (Stop–Call–Wait)</b>: hentikan, panggil atasan, tunggu keputusan.</li><li>Defect ditemukan di customer → beri tahu <b>Tim Incoming</b> supaya part yang sama dicek dan ditahan di incoming goods.</li></ol><p>Saat melapor, selalu sertakan: <b>part + mold + qty + shift/Jam</b>.</p>",
+ follow:["Menemukan NG, pakai SCW?","Aturan HOLD?","Gap sehat itu berapa?"]},
+
+{id:"scw",keys:["scw","stop call wait","stop call","menemukan ng","ketemu ng","ada ng","ng bagaimana","ng gimana","ng di line"],
+ title:"Metode SCW saat menemukan NG",
+ html:"<p>Kalau menemukan <b>NG</b> di line, pakai metode <b>SCW — Stop, Call, Wait</b>:</p><ol><li><b>Stop</b> — hentikan proses/aliran part yang bermasalah. Jangan biarkan part NG lanjut ke proses berikutnya atau tercampur part OK.</li><li><b>Call</b> — panggil/lapor ke <b>Kasie/Foreman</b> saat itu juga, sertakan <b>part + mold + qty + shift/Jam</b> dan jenis defect-nya.</li><li><b>Wait</b> — tunggu keputusan atasan (sortir, repair, HOLD, atau jalan lagi). Jangan putuskan sendiri dan jangan jalan sebelum ada keputusan.</li></ol><div class='alert amber'>Tujuannya: NG tidak lolos dan tidak menumpuk. Part yang dicurigai <b>ditahan dulu</b> sampai ada keputusan — kalau statusnya HOLD, hanya boleh dilepas dengan rilis tertulis dari QC.</div>",
+ follow:["Aturan HOLD?","Eskalasi ke siapa?","Cara sortir ulang di Finishing Good?"]},
 
 {id:"conveyor",keys:["conveyor","pileup","menumpuk","keteteran","pembatas"],
  title:"Conveyor menumpuk",
@@ -307,7 +312,7 @@ var TOPICS=[
  {q:"Andon itu apa?",label:"Andon",sub:"Angka OK/NC per Jam",color:"#b45309"},
  {q:"Aturan HOLD?",label:"HOLD",sub:"Kapan part/mold ditahan",color:"#7c3aed"}
 ];
-var QUICK=["Beda CIL dan FI?","Apa itu outflow?","Target defect berapa?","Cara sortir ulang di Finishing Good?","Eskalasi ke siapa?"];
+var QUICK=["Beda CIL dan FI?","Apa itu outflow?","Target defect berapa?","Cara sortir ulang di Finishing Good?","Menemukan NG, pakai SCW?","Eskalasi ke siapa?"];
 
 /* ---------- chat rendering ---------- */
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -391,7 +396,7 @@ function ask(text){
   }
   var item=findAnswer(text);
   if(item){botReply(item.html,item.follow);return}
-  botReply("<p>Maaf, itu di luar yang saya kuasai. Saya bisa jawab soal <b>defect</b> (keropos, void, parting line, rusty), <b>CIL/FI</b> (gap, form FI, NC, outflow, Qty Check), <b>andon &amp; tally</b>, serta <b>sortir, HOLD, dan eskalasi</b>.</p><p>Coba salah satu ini, atau ketik angka seperti <i>“gap cil 1205 fi 1729”</i>. Untuk hal di luar itu, tanya langsung ke Leader QC (James).</p>",
+  botReply("<p>Maaf, itu di luar yang saya kuasai. Saya bisa jawab soal <b>defect</b> (keropos, void, parting line, rusty), <b>CIL/FI</b> (gap, form FI, NC, outflow, Qty Check), <b>andon &amp; tally</b>, serta <b>sortir, HOLD, SCW, dan eskalasi</b>.</p><p>Coba salah satu ini, atau ketik angka seperti <i>“gap cil 1205 fi 1729”</i>. Untuk hal di luar itu, tanya langsung ke Kasie/Foreman.</p>",
     ["Kenapa keropos?","Gap sehat itu berapa?","Andon itu apa?","Aturan HOLD?"]);
 }
 
@@ -432,7 +437,7 @@ document.getElementById("calcBtn").addEventListener("click",function(){
   }
   box.innerHTML="<b class='big'>Gap "+(sehat?"Sehat":"Tidak Sehat")+"</b><table>"+rows+"</table>"
     +(sehat?"<div>Selisih di bawah 5% CIL — cek juga sebarannya per part.</div>"
-           :"<div>Selisih ≥5% CIL — telusuri part terbesar, laporkan ke Leader.</div>");
+           :"<div>Selisih ≥5% CIL — telusuri part terbesar, laporkan ke Kasie/Foreman.</div>");
 });
 
 /* ---------- composer / reset / greeting ---------- */
