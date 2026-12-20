@@ -215,8 +215,13 @@ var KB=[
 
 {id:"rusty",keys:["rusty","karat","stay karat","berkarat"],
  title:"Rusty stay",
- html:"<p>Issue <b>rusty (karat) pada stay 2ND dan 3RD</b>. Tindakan sortir:</p><ol><li>Sortir 100% di <b>Finishing Good, komponen, dan NKS</b>.</li><li>Part rusty <b>ditahan (HOLD), tidak boleh dikirim</b>.</li><li>Cari dan periksa penyebab karatnya.</li><li>Hanya part yang dinyatakan <b>OK oleh QC</b> yang boleh jalan/kirim.</li></ol><p>Catat qty rusty hasil sortir per part supaya bisa dilaporkan ke Kasie/Foreman.</p>",
- follow:["Aturan HOLD?","Cara sortir ulang di Finishing Good?","Eskalasi ke siapa?"]},
+ html:"<p>Issue <b>rusty (karat) pada stay 2ND dan 3RD</b>. Tindakan sortir:</p><ol><li>Sortir 100% di <b>Finishing Good, komponen, dan NKS</b>.</li><li>Part rusty <b>ditahan (HOLD), tidak boleh dikirim</b>.</li><li>Cari dan periksa penyebab karatnya.</li><li>Hanya part yang dinyatakan <b>OK oleh QC</b> yang boleh jalan/kirim.</li></ol><div class='alert red'><b>Kalau issue rusty (karat), blister, dll. terjadi di customer:</b> wajib <b>sortir 100%</b> part atau komponen yang terkait, baik di <b>incoming</b> maupun di area <b>CIL &amp; FI</b>. Part <b>NG harus di-HOLD dan tidak boleh dikirim</b> — hanya part yang dinyatakan <b>OK</b> yang boleh dikirim.</div><p>Catat qty rusty hasil sortir per part supaya bisa dilaporkan ke Kasie/Foreman.</p>",
+ follow:["Issue rusty/blister di customer?","Aturan HOLD?","Cara sortir ulang di Finishing Good?"]},
+
+{id:"customer",keys:["customer","costumer","blister","di customer","di costumer","temuan customer","issue customer","incoming"],
+ title:"Issue di customer",
+ html:"<p>Jika terjadi issue <b>rusty (karat), blister, dll. di customer</b>:</p><ol><li><b>Wajib sortir 100%</b> part atau komponen yang terkait — baik yang ada di <b>incoming</b> maupun di area <b>CIL &amp; FI</b>.</li><li>Perketat pengecekan dan sortir ulang di <b>Finishing Good</b> agar defect-nya bisa di-<b>HOLD</b>.</li><li>Part <b>NG harus di-HOLD dan tidak boleh dikirim</b>.</li><li>Hanya part yang dinyatakan <b>OK</b> yang boleh dikirim.</li></ol><p>Catat hasil sortir per part (qty OK dan qty NG/HOLD) dan laporkan ke <b>Kasie/Foreman</b>.</p>",
+ follow:["Rusty stay tindakannya?","Aturan HOLD?","Eskalasi ke siapa?"]},
 
 {id:"cilfi",keys:["beda cil","cil dan fi","cil fi","inspection 1","inspection 2","apa itu cil","apa itu fi","cil itu","fi itu"],
  title:"Beda CIL dan FI",
@@ -270,18 +275,18 @@ var KB=[
 
 {id:"sortir",keys:["sortir","finishing good","sortir ulang","re-sort","resort"],
  title:"Sortir ulang Finishing Good",
- html:"<p>Action <b>sortir ulang 100% di Finishing Good sebelum FI</b>:</p><ol><li>Periksa <b>parting line dan keropos part per part</b>, bukan sampling.</li><li>Part defect dikembalikan ke <b>repair</b>, tidak lanjut ke FI.</li><li>Hasil sortir dilaporkan <b>per Jam</b>.</li><li>Defect berulang di part/mold yang sama → laporkan ke <b>QC di Jam yang sama</b>, jangan tunggu akhir shift.</li></ol><p>Untuk rusty stay, sortir juga di komponen dan NKS; part rusty ditahan, hanya yang OK dari QC yang boleh kirim.</p>",
- follow:["Kenapa keropos?","Rusty stay tindakannya?","Andon itu apa?"]},
+ html:"<p>Action <b>sortir ulang 100% di Finishing Good sebelum FI</b>:</p><ol><li>Periksa <b>parting line dan keropos part per part</b>, bukan sampling.</li><li>Part defect dikembalikan ke <b>repair</b>, tidak lanjut ke FI.</li><li>Hasil sortir dilaporkan <b>per Jam</b>.</li><li>Defect berulang di part/mold yang sama → laporkan ke <b>QC di Jam yang sama</b>, jangan tunggu akhir shift.</li></ol><p>Untuk rusty stay, sortir juga di komponen dan NKS; part rusty ditahan, hanya yang OK dari QC yang boleh kirim.</p><p>Jika issue <b>rusty (karat), blister, dll.</b> terjadi di <b>customer</b> → wajib <b>sortir 100%</b> part/komponen terkait di <b>incoming</b> maupun area <b>CIL &amp; FI</b>; part <b>NG di-HOLD dan tidak boleh dikirim</b>, hanya yang dinyatakan <b>OK</b> yang boleh dikirim.</p>",
+ follow:["Issue rusty/blister di customer?","Kenapa keropos?","Rusty stay tindakannya?"]},
 
 {id:"hold",keys:["hold","tahan part","mold hold","kapan hold","aturan hold"],
  title:"Aturan HOLD",
- html:"<p>Aturan QC terhadap Produksi:</p><ul><li>QC yang memutuskan status <b>OK / OK Repair / NC / HOLD</b> berdasarkan data CIL/FI.</li><li>Part <b>HOLD</b> hanya boleh dilepas dengan <b>rilis tertulis dari QC</b>.</li><li>Produksi <b>tidak boleh</b> mengubah keputusan QC sepihak.</li><li>Defect sama <b>2 shift di mold yang sama</b> → mold <b>HOLD</b> sampai dicek <b>MTC Mold</b>.</li><li><b>NC ≥ 5%</b> → cek line bersama. Temuan defect <b>di atas 5%</b> → <b>wajib lapor ke Kasie &amp; Foreman</b>. Ada <b>outflow</b> → sortir ulang + penjelasan tertulis.</li><li>Defect <b>≥ 100 pcs/hari</b> → laporan formal tembusan atasan.</li></ul>",
- follow:["Eskalasi ke siapa?","Target defect berapa?"]},
+ html:"<p>Aturan QC terhadap Produksi:</p><ul><li>QC yang memutuskan status <b>OK / OK Repair / NC / HOLD</b> berdasarkan data CIL/FI.</li><li>Part <b>HOLD</b> hanya boleh dilepas dengan <b>rilis tertulis dari QC</b>.</li><li>Produksi <b>tidak boleh</b> mengubah keputusan QC sepihak.</li><li>Defect sama <b>2 shift di mold yang sama</b> → mold <b>HOLD</b> sampai dicek <b>MTC Mold</b>.</li><li><b>NC ≥ 5%</b> → cek line bersama. Temuan defect <b>di atas 5%</b> → <b>wajib lapor ke Kasie &amp; Foreman</b>. Ada <b>outflow</b> → sortir ulang + penjelasan tertulis.</li><li>Defect <b>≥ 100 pcs/hari</b> → laporan formal tembusan atasan.</li><li>Issue <b>rusty (karat), blister, dll. di customer</b> → sortir 100% part/komponen terkait di <b>incoming</b> maupun area <b>CIL &amp; FI</b>; part <b>NG di-HOLD, tidak boleh dikirim</b> — hanya yang dinyatakan <b>OK</b> yang boleh dikirim.</li></ul>",
+ follow:["Issue rusty/blister di customer?","Eskalasi ke siapa?","Target defect berapa?"]},
 
 {id:"eskalasi",keys:["eskalasi","lapor ke siapa","atasan","kasie","foreman","kassea","kaselse","temuan berulang"],
  title:"Eskalasi",
- html:"<p>Jalur eskalasi QC GIIC B:</p><ol><li>Temuan di line <b>jika berulang</b> → lapor ke <b>Kasie/Foreman</b>, di Jam yang sama.</li><li>Temuan defect <b>di atas 5%</b> → <b>wajib lapor ke Kasie &amp; Foreman</b>.</li><li>Menemukan <b>NG</b> di line → pakai metode <b>SCW (Stop–Call–Wait)</b>: hentikan, panggil atasan, tunggu keputusan.</li><li>Jika terjadi temuan di <b>customer</b> → wajib <b>memperketat pengecekan</b> dan <b>sortir ulang di Finishing Good</b> agar defect-nya bisa di-<b>HOLD</b>.</li></ol><p>Saat melapor, selalu sertakan: <b>part + mold + qty + shift/Jam</b>.</p>",
- follow:["Menemukan NG, pakai SCW?","Aturan HOLD?","Gap sehat itu berapa?"]},
+ html:"<p>Jalur eskalasi QC GIIC B:</p><ol><li>Temuan di line <b>jika berulang</b> → lapor ke <b>Kasie/Foreman</b>, di Jam yang sama.</li><li>Temuan defect <b>di atas 5%</b> → <b>wajib lapor ke Kasie &amp; Foreman</b>.</li><li>Menemukan <b>NG</b> di line → pakai metode <b>SCW (Stop–Call–Wait)</b>: hentikan, panggil atasan, tunggu keputusan.</li><li>Jika terjadi temuan di <b>customer</b> → wajib <b>memperketat pengecekan</b> dan <b>sortir ulang di Finishing Good</b> agar defect-nya bisa di-<b>HOLD</b>. Untuk issue <b>rusty (karat), blister, dll.</b> di customer → wajib <b>sortir 100%</b> part/komponen terkait, baik di <b>incoming</b> maupun area <b>CIL &amp; FI</b>; part <b>NG di-HOLD, tidak boleh dikirim</b>, hanya yang dinyatakan <b>OK</b> yang boleh dikirim.</li></ol><p>Saat melapor, selalu sertakan: <b>part + mold + qty + shift/Jam</b>.</p>",
+ follow:["Issue rusty/blister di customer?","Menemukan NG, pakai SCW?","Aturan HOLD?"]},
 
 {id:"scw",keys:["scw","stop call wait","stop call","menemukan ng","ketemu ng","ada ng","ng bagaimana","ng gimana","ng di line"],
  title:"Metode SCW saat menemukan NG",
@@ -312,7 +317,7 @@ var TOPICS=[
  {q:"Andon itu apa?",label:"Andon",sub:"Angka OK/NC per Jam",color:"#b45309"},
  {q:"Aturan HOLD?",label:"HOLD",sub:"Kapan part/mold ditahan",color:"#7c3aed"}
 ];
-var QUICK=["Beda CIL dan FI?","Apa itu outflow?","Target defect berapa?","Cara sortir ulang di Finishing Good?","Menemukan NG, pakai SCW?","Eskalasi ke siapa?"];
+var QUICK=["Beda CIL dan FI?","Apa itu outflow?","Target defect berapa?","Cara sortir ulang di Finishing Good?","Issue rusty/blister di customer?","Menemukan NG, pakai SCW?","Eskalasi ke siapa?"];
 
 /* ---------- chat rendering ---------- */
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
