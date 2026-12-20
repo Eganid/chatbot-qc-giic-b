@@ -145,7 +145,7 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
 
     <section class="card calc">
       <h2>Kalkulator CIL / FI</h2>
-      <p class="sub">Hitung gap, status sehat/tidak, NC%, dan pembagian OK No Repair / OK Repair.</p>
+      <p class="sub">Hitung gap, status sehat/tidak, NC%, dan pembagian OK Tanpa Repair / OK Repair.</p>
       <div class="row">
         <div><label for="inCil">Total defect CIL (pcs)</label><input id="inCil" inputmode="numeric" placeholder="cth: 1205"></div>
         <div><label for="inFi">Defect di FI: OK Repair + NC</label><input id="inFi" inputmode="numeric" placeholder="cth: 1729"></div>
@@ -220,7 +220,7 @@ var KB=[
 
 {id:"cilfi",keys:["beda cil","cil dan fi","cil fi","inspection 1","inspection 2","apa itu cil","apa itu fi","cil itu","fi itu"],
  title:"Beda CIL dan FI",
- html:"<p><b>CIL = Inspection 1.</b> Tugasnya <b>tally defect per mold</b> — rincian defect-nya dari sini. CIL tidak punya kolom qty total.</p><p><b>FI = Inspection 2</b> (final). Dari sini keluar <b>Qty Check</b> (total part yang diperiksa), OK No Repair, OK Repair, NC, dan Outflow.</p><div class='formula'>FI memberi totalnya (Qty Check)<br>CIL memberi rincian defect-nya</div><p>Karena itu angka CIL dan FI harus nyambung. Kalau selisihnya besar, itu yang disebut <b>gap</b>.</p>",
+ html:"<p><b>CIL = Inspection 1.</b> Tugasnya <b>tally defect per mold</b> — rincian defect-nya dari sini. CIL tidak punya kolom qty total.</p><p><b>FI = Inspection 2</b> (final). Dari sini keluar <b>Qty Check</b> (total part yang diperiksa), OK Tanpa Repair, OK Repair, NC, dan Outflow.</p><div class='formula'>FI memberi totalnya (Qty Check)<br>CIL memberi rincian defect-nya</div><p>Karena itu angka CIL dan FI harus nyambung. Kalau selisihnya besar, itu yang disebut <b>gap</b>.</p>",
  follow:["Gap sehat itu berapa?","Cara isi form FI?","Apa itu Qty Check?"]},
 
 {id:"gap",keys:["gap","selisih cil","sehat","tidak sehat"],
@@ -233,9 +233,9 @@ var KB=[
  html:"<p>Penyebab gap yang sudah terkonfirmasi di GIIC B:</p><ul><li><b>Finishing lupa mencatat</b> — part sudah direpair/dikirim tapi tidak masuk catatan, jadi FI lebih besar dari CIL.</li><li><b>Conveyor menumpuk (pileup)</b> di meja CIL — checker keteteran dan tally terlewat.</li><li>Part CIL lebih besar dari FI → ada part yang berhenti di tengah / belum sampai FI.</li></ul><p>Kalau gap menumpuk di satu part (mis. 3RD, RB, FR 5H), telusuri part itu dulu per shift — di situlah bocornya.</p>",
  follow:["Gap sehat itu berapa?","Conveyor menumpuk, solusinya?","Eskalasi ke siapa?"]},
 
-{id:"formfi",keys:["isi form fi","cara isi fi","form fi","pengisian fi","ok no repair","ok repair","rumus fi","hitung ok"],
+{id:"formfi",keys:["isi form fi","cara isi fi","form fi","pengisian fi","ok tanpa repair","ok no repair","ok repair","rumus fi","hitung ok"],
  title:"Cara isi form FI",
- html:"<p>Rumus pengisian FI (pakai kata penuh, jangan singkatan):</p><div class='formula'>OK Repair = CIL − NC<br>OK No Repair = Qty Check − CIL<br>NC = Qty Check − OK No Repair − OK Repair<br>Total Qty OK = Qty Check − NC</div><ul><li><b>Outflow hanya memo</b> — tidak dikurangkan di mana pun, karena part-nya sudah kembali masuk OK Repair. Angka Outflow ikuti form kertas apa adanya.</li><li>Semua sel harus terisi, tidak boleh ada “?”.</li><li>Kalau split per part tidak diketahui, bagi proporsional dari total shift.</li></ul><div class='alert amber'>Rumus lama <i>OK Repair = CIL − Outflow</i> itu <b>salah</b> — jangan dipakai.</div>",
+ html:"<p>Rumus pengisian FI (pakai kata penuh, jangan singkatan):</p><div class='formula'>OK Repair = CIL − NC<br>OK Tanpa Repair = Qty Check − CIL<br>NC = Qty Check − OK Tanpa Repair − OK Repair<br>Total Qty OK = Qty Check − NC</div><ul><li><b>Outflow hanya memo</b> — tidak dikurangkan di mana pun, karena part-nya sudah kembali masuk OK Repair. Angka Outflow ikuti form kertas apa adanya.</li><li>Semua sel harus terisi, tidak boleh ada “?”.</li><li>Kalau split per part tidak diketahui, bagi proporsional dari total shift.</li></ul><div class='alert amber'>Rumus lama <i>OK Repair = CIL − Outflow</i> itu <b>salah</b> — jangan dipakai.</div>",
  follow:["Apa itu outflow?","Apa itu NC?","Gap sehat itu berapa?"]},
 
 {id:"outflow",keys:["outflow"],
@@ -250,7 +250,7 @@ var KB=[
 
 {id:"qtycheck",keys:["qty check","quantity check","total check"],
  title:"Qty Check",
- html:"<p><b>Qty Check</b> adalah total part yang diperiksa di FI (Inspection 2) — angka totalnya dari FI, sedangkan rincian defect-nya dari tally CIL.</p><div class='formula'>Total Qty OK = Qty Check − NC<br>OK No Repair = Qty Check − CIL</div><p>Di tally FI, Qty Check terhitung otomatis dari OK No Repair + OK Repair + NC.</p>",
+ html:"<p><b>Qty Check</b> adalah total part yang diperiksa di FI (Inspection 2) — angka totalnya dari FI, sedangkan rincian defect-nya dari tally CIL.</p><div class='formula'>Total Qty OK = Qty Check − NC<br>OK Tanpa Repair = Qty Check − CIL</div><p>Di tally FI, Qty Check terhitung otomatis dari OK Tanpa Repair + OK Repair + NC.</p>",
  follow:["Cara isi form FI?","Beda CIL dan FI?"]},
 
 {id:"andon",keys:["andon","papan angka","kartu angka","display"],
@@ -260,7 +260,7 @@ var KB=[
 
 {id:"tally",keys:["tally","jam 1","per jam","checker siapa","siapa checker"],
  title:"Tally FI dan checker",
- html:"<p><b>Tally FI</b> dicatat per <b>Jam 1–4 dan OT</b> dengan kolom: OK No Repair, OK Repair, dan Outflow — Qty Check terhitung otomatis. Delapan part dicatat terpisah.</p><p>Checker FI mencatat tally tiap Jam dan memperbarui angka andon.</p><p>Di CIL, tally defect dicatat <b>per mold</b> dan selalu sebutkan <b>nama part</b> di samping mold-nya, jangan mold saja.</p>",
+ html:"<p><b>Tally FI</b> dicatat per <b>Jam 1–4 dan OT</b> dengan kolom: OK Tanpa Repair, OK Repair, dan Outflow — Qty Check terhitung otomatis. Delapan part dicatat terpisah.</p><p>Checker FI mencatat tally tiap Jam dan memperbarui angka andon.</p><p>Di CIL, tally defect dicatat <b>per mold</b> dan selalu sebutkan <b>nama part</b> di samping mold-nya, jangan mold saja.</p>",
  follow:["Cara isi form FI?","Andon itu apa?","Cara baca tally CIL?"]},
 
 {id:"tallycil",keys:["baca tally cil","tally cil","tally per mold"],
@@ -374,7 +374,7 @@ function calcHtml(cil,fi,nc,out,qty){
     if(qty){
       var ncPct=nc/qty*100;
       rows+="<tr><td>NC % dari Qty Check</td><td>"+ncPct.toFixed(2).replace(".",",")+"%"+(ncPct>=5?" — ≥5%, cek line bersama!":ncPct>4.5?" — di atas target 4,5%":" — dalam target")+"</td></tr>";
-      rows+="<tr><td>OK No Repair (Qty Check − defect FI)</td><td>"+fmt(qty-fi)+" pcs</td></tr>";
+      rows+="<tr><td>OK Tanpa Repair (Qty Check − defect FI)</td><td>"+fmt(qty-fi)+" pcs</td></tr>";
       rows+="<tr><td>Total Qty OK (Qty Check − NC)</td><td>"+fmt(qty-nc)+" pcs</td></tr>";
     }
   }
@@ -430,7 +430,7 @@ document.getElementById("calcBtn").addEventListener("click",function(){
     if(qty){
       var ncPct=nc/qty*100;
       rows+="<tr><td>NC % (target ≤4,5%)</td><td>"+ncPct.toFixed(2).replace(".",",")+"%</td></tr>"
-        +"<tr><td>OK No Repair</td><td>"+fmt(qty-fi)+"</td></tr>"
+        +"<tr><td>OK Tanpa Repair</td><td>"+fmt(qty-fi)+"</td></tr>"
         +"<tr><td>Total Qty OK</td><td>"+fmt(qty-nc)+"</td></tr>";
       if(ncPct>=5)rows+="<tr><td colspan='2'><b>NC ≥5% → cek line bersama QC + Produksi.</b></td></tr>";
     }
