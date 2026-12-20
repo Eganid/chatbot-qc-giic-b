@@ -243,9 +243,9 @@ var KB=[
  html:"<p><b>Outflow</b> adalah part defect yang keluar dari aliran normal (mis. dikirim untuk repair di luar / ditemukan di luar line). Aturannya:</p><ul><li>Di form FI, Outflow <b>hanya memo</b> — tidak dikurangkan dari hitungan mana pun, karena part-nya sudah kembali terhitung di OK Repair.</li><li>Angkanya <b>ikuti form kertas apa adanya</b>, jangan diubah.</li><li>Ada outflow → wajib <b>sortir ulang + penjelasan tertulis</b> dari pihak terkait.</li></ul>",
  follow:["Cara isi form FI?","Apa itu NC?"]},
 
-{id:"nc",keys:["nc","not good","reject","target defect","defect rate","persen defect"],
+{id:"nc",keys:["nc","not good","reject","target defect","defect rate","persen defect","temuan defect","defect di atas 5","wajib lapor"],
  title:"NC dan target defect",
- html:"<p><b>NC</b> = part yang tidak bisa direpair / dinyatakan tidak OK. Persennya:</p><div class='formula'>NC % = NC ÷ Qty Check × 100%</div><ul><li><b>Target defect: 4,5%</b> (turun dari 5%).</li><li><b>NC ≥ 5%</b> → wajib <b>cek line bersama</b> QC + Produksi.</li><li>Defect temuan <b>≥ 100 pcs/hari</b> → buat <b>laporan formal</b> tembusan atasan.</li></ul><p>Hitung cepat pakai Kalkulator CIL/FI di samping.</p>",
+ html:"<p><b>NC</b> = part yang tidak bisa direpair / dinyatakan tidak OK. Persennya:</p><div class='formula'>NC % = NC ÷ Qty Check × 100%</div><ul><li><b>Target defect: 4,5%</b> (turun dari 5%).</li><li><b>NC ≥ 5%</b> → wajib <b>cek line bersama</b> QC + Produksi.</li><li>Temuan defect <b>di atas 5%</b> → <b>wajib lapor ke Kasie &amp; Foreman</b>.</li><li>Defect temuan <b>≥ 100 pcs/hari</b> → buat <b>laporan formal</b> tembusan atasan.</li></ul><p>Hitung cepat pakai Kalkulator CIL/FI di samping.</p>",
  follow:["Cara isi form FI?","Kapan mold di-HOLD?","Eskalasi ke siapa?"]},
 
 {id:"qtycheck",keys:["qty check","quantity check","total check"],
@@ -275,12 +275,12 @@ var KB=[
 
 {id:"hold",keys:["hold","tahan part","mold hold","kapan hold","aturan hold"],
  title:"Aturan HOLD",
- html:"<p>Aturan QC terhadap Produksi:</p><ul><li>QC yang memutuskan status <b>OK / OK Repair / NC / HOLD</b> berdasarkan data CIL/FI.</li><li>Part <b>HOLD</b> hanya boleh dilepas dengan <b>rilis tertulis dari QC</b>.</li><li>Produksi <b>tidak boleh</b> mengubah keputusan QC sepihak.</li><li>Defect sama <b>2 shift di mold yang sama</b> → mold <b>HOLD</b> sampai dicek <b>MTC Mold</b>.</li><li><b>NC ≥ 5%</b> → cek line bersama. Ada <b>outflow</b> → sortir ulang + penjelasan tertulis.</li><li>Defect <b>≥ 100 pcs/hari</b> → laporan formal tembusan atasan.</li></ul>",
+ html:"<p>Aturan QC terhadap Produksi:</p><ul><li>QC yang memutuskan status <b>OK / OK Repair / NC / HOLD</b> berdasarkan data CIL/FI.</li><li>Part <b>HOLD</b> hanya boleh dilepas dengan <b>rilis tertulis dari QC</b>.</li><li>Produksi <b>tidak boleh</b> mengubah keputusan QC sepihak.</li><li>Defect sama <b>2 shift di mold yang sama</b> → mold <b>HOLD</b> sampai dicek <b>MTC Mold</b>.</li><li><b>NC ≥ 5%</b> → cek line bersama. Temuan defect <b>di atas 5%</b> → <b>wajib lapor ke Kasie &amp; Foreman</b>. Ada <b>outflow</b> → sortir ulang + penjelasan tertulis.</li><li>Defect <b>≥ 100 pcs/hari</b> → laporan formal tembusan atasan.</li></ul>",
  follow:["Eskalasi ke siapa?","Target defect berapa?"]},
 
 {id:"eskalasi",keys:["eskalasi","lapor ke siapa","atasan","kasie","foreman","kassea","kaselse","temuan berulang"],
  title:"Eskalasi",
- html:"<p>Jalur eskalasi QC GIIC B:</p><ol><li>Temuan di line <b>jika berulang</b> → lapor ke <b>Kasie/Foreman</b>, di Jam yang sama.</li><li>Menemukan <b>NG</b> di line → pakai metode <b>SCW (Stop–Call–Wait)</b>: hentikan, panggil atasan, tunggu keputusan.</li><li>Defect ditemukan di customer → beri tahu <b>Tim Incoming</b> supaya part yang sama dicek dan ditahan di incoming goods.</li></ol><p>Saat melapor, selalu sertakan: <b>part + mold + qty + shift/Jam</b>.</p>",
+ html:"<p>Jalur eskalasi QC GIIC B:</p><ol><li>Temuan di line <b>jika berulang</b> → lapor ke <b>Kasie/Foreman</b>, di Jam yang sama.</li><li>Temuan defect <b>di atas 5%</b> → <b>wajib lapor ke Kasie &amp; Foreman</b>.</li><li>Menemukan <b>NG</b> di line → pakai metode <b>SCW (Stop–Call–Wait)</b>: hentikan, panggil atasan, tunggu keputusan.</li><li>Defect ditemukan di customer → beri tahu <b>Tim Incoming</b> supaya part yang sama dicek dan ditahan di incoming goods.</li></ol><p>Saat melapor, selalu sertakan: <b>part + mold + qty + shift/Jam</b>.</p>",
  follow:["Menemukan NG, pakai SCW?","Aturan HOLD?","Gap sehat itu berapa?"]},
 
 {id:"scw",keys:["scw","stop call wait","stop call","menemukan ng","ketemu ng","ada ng","ng bagaimana","ng gimana","ng di line"],
@@ -373,7 +373,7 @@ function calcHtml(cil,fi,nc,out,qty){
     rows+="<tr><td>OK Repair (defect FI − NC)</td><td>"+fmt(fi-nc)+" pcs</td></tr>";
     if(qty){
       var ncPct=nc/qty*100;
-      rows+="<tr><td>NC % dari Qty Check</td><td>"+ncPct.toFixed(2).replace(".",",")+"%"+(ncPct>=5?" — ≥5%, cek line bersama!":ncPct>4.5?" — di atas target 4,5%":" — dalam target")+"</td></tr>";
+      rows+="<tr><td>NC % dari Qty Check</td><td>"+ncPct.toFixed(2).replace(".",",")+"%"+(ncPct>5?" — di atas 5%, wajib lapor ke Kasie & Foreman + cek line bersama!":ncPct>=5?" — ≥5%, cek line bersama!":ncPct>4.5?" — di atas target 4,5%":" — dalam target")+"</td></tr>";
       rows+="<tr><td>OK Tanpa Repair (Qty Check − defect FI)</td><td>"+fmt(qty-fi)+" pcs</td></tr>";
       rows+="<tr><td>Total Qty OK (Qty Check − NC)</td><td>"+fmt(qty-nc)+" pcs</td></tr>";
     }
@@ -433,6 +433,7 @@ document.getElementById("calcBtn").addEventListener("click",function(){
         +"<tr><td>OK Tanpa Repair</td><td>"+fmt(qty-fi)+"</td></tr>"
         +"<tr><td>Total Qty OK</td><td>"+fmt(qty-nc)+"</td></tr>";
       if(ncPct>=5)rows+="<tr><td colspan='2'><b>NC ≥5% → cek line bersama QC + Produksi.</b></td></tr>";
+      if(ncPct>5)rows+="<tr><td colspan='2'><b>Temuan defect di atas 5% → wajib lapor ke Kasie &amp; Foreman.</b></td></tr>";
     }
   }
   box.innerHTML="<b class='big'>Gap "+(sehat?"Sehat":"Tidak Sehat")+"</b><table>"+rows+"</table>"
