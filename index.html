@@ -74,9 +74,18 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
 .result.bad{background:var(--red-bg);border:1px solid var(--red)}
 .result.warn{background:var(--amber-bg);border:1px solid var(--amber)}
 .result b.big{font-family:"Barlow Condensed",sans-serif;font-size:1.35rem;text-transform:uppercase}
-.result table{width:100%;border-collapse:collapse;margin-top:6px}
-.result td{padding:3px 0;vertical-align:top}
-.result td:last-child{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+.result table{width:100%;border-collapse:collapse;margin-top:6px;table-layout:fixed}
+.result td{padding:3px 0;vertical-align:top;overflow-wrap:anywhere}
+.result td:last-child{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap;width:38%}
+.result td.note{text-align:left;font-family:inherit;font-weight:600;white-space:normal;width:auto;padding-top:8px}
+.explain{margin-top:12px;padding-top:10px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 25%,transparent);text-align:left}
+.explain h3{font-size:1.08rem;text-transform:uppercase;margin:10px 0 5px}
+.explain h3:first-child{margin-top:0}
+.explain p{margin:0 0 8px}
+.explain ul,.explain ol{margin:4px 0 8px;padding-left:20px}
+.explain li{margin:5px 0}
+.result .explain{font-size:.92rem;line-height:1.55}
+.msg .explain{font-size:.95rem}
 
 /* chat */
 .chatwrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0;overflow:hidden}
@@ -145,7 +154,7 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
 
     <section class="card calc">
       <h2>Kalkulator CIL / FI</h2>
-      <p class="sub">Hitung gap, status sehat/tidak, dan persen defect FI. OK Tanpa Repair dan Qty Check saling mengisi — isi salah satu saja juga bisa.</p>
+      <p class="sub">Hitung gap, status sehat/tidak, dan persen defect FI. Hasilnya dilengkapi <b>penjelasan arti angkanya dan tindakan yang harus dilakukan</b>, bukan angka saja. OK Tanpa Repair dan Qty Check saling mengisi — isi salah satu saja juga bisa.</p>
       <div class="row">
         <div><label for="inCil">Total defect CIL (pcs)</label><input id="inCil" inputmode="numeric" placeholder="cth: 1205"></div>
         <div><label for="inFi">Defect FI (OK Repair + NC) (pcs)</label><input id="inFi" inputmode="numeric" placeholder="cth: 1729"></div>
@@ -372,9 +381,97 @@ function parseNumbers(text){
   };
 }
 function fmt(n){return n.toLocaleString("id-ID")}
+function pct1(n){return n.toFixed(1).replace(".",",")+"%"}
+function pct2(n){return n.toFixed(2).replace(".",",")+"%"}
+function fmtBatas(n){return (Math.round(n*10)/10).toLocaleString("id-ID",{maximumFractionDigits:1})}
+
+/* Penjelasan hasil hitung: arti tiap angka + tindakan, memakai angka yang diisi */
+function explainHtml(cil,fi,nc,out,qty,oktr,qtyDerived){
+  if(qty==null&&oktr!=null){qty=oktr+fi;qtyDerived=true}
+  var gap=fi-cil;
+  var gapPct=cil>0?Math.abs(gap)/cil*100:0;
+  var sehat=cil>0?gapPct<5:fi===0;
+  var batas=cil*0.05;
+  var defectPct=(qty&&qty>0)?fi/qty*100:null;
+  var mismatch=(qty!=null&&oktr!=null&&!qtyDerived&&oktr+fi!==qty);
+  var fiMelebihiQty=(qty!=null&&fi>qty);
+  var items=[],actions=[];
+
+  if(gap>0){
+    items.push("<b>Gap +"+fmt(gap)+" pcs artinya</b> defect yang tercatat di FI ("+fmt(fi)+" pcs) lebih banyak "+fmt(gap)+" pcs daripada yang tercatat di CIL ("+fmt(cil)+" pcs). Berarti ada <b>"+fmt(gap)+" pcs defect yang tidak tertally di CIL</b>, atau baru ketahuan setelah masuk finishing/FI. Yang perlu dicek: tally CIL per mold dan per Jam (apakah ada yang terlewat, misalnya saat conveyor menumpuk dan checker keteteran), catatan finishing, dan apakah defect-nya baru terlihat setelah repair/sortir.");
+  }else if(gap<0){
+    items.push("<b>Gap "+fmt(gap)+" pcs artinya</b> defect yang tercatat di CIL ("+fmt(cil)+" pcs) lebih banyak "+fmt(Math.abs(gap))+" pcs daripada yang tercatat di FI ("+fmt(fi)+" pcs). Berarti ada <b>"+fmt(Math.abs(gap))+" pcs defect CIL yang belum tercatat/sampai di FI</b>. Yang perlu dicek: apakah part-nya masih di finishing/repair, belum masuk FI, atau tally FI-nya yang terlewat.");
+  }else{
+    items.push("<b>Gap 0 artinya</b> defect tercatat di CIL dan FI sama persis ("+fmt(cil)+" pcs) — pencatatan dua sisi nyambung, tidak ada defect yang hilang di tengah.");
+  }
+
+  if(cil>0){
+    items.push("<b>Kenapa statusnya "+(sehat?"SEHAT":"TIDAK SEHAT")+":</b> batas sehat adalah selisih di bawah 5% dari total CIL, yaitu di bawah "+fmtBatas(batas)+" pcs (5% × "+fmt(cil)+"). Selisih kali ini "+fmt(Math.abs(gap))+" pcs = "+pct1(gapPct)+" dari CIL, jadi "+(sehat?"masih di bawah batas":"sudah melewati batas")+". Catatan: persen sehat saja belum cukup — selisihnya juga harus menyebar rata di semua part, tidak menumpuk di satu part/shift.");
+  }else{
+    items.push("<b>Total defect CIL terisi 0</b>, jadi persen gap tidak bisa dihitung dari CIL. Cek lagi apakah memang tidak ada defect di CIL, atau angkanya belum terisi.");
+  }
+
+  if(defectPct!=null){
+    if(defectPct>5){
+      items.push("<b>Defect FI "+pct2(defectPct)+" artinya</b> dari "+fmt(qty)+" pcs yang diperiksa di FI (Qty Check), "+fmt(fi)+" pcs di antaranya defect (OK Repair + NC). Angka ini <b>di atas target defect 4,5%</b> dan sudah melewati batas 5%, jadi <b>wajib lapor ke Kasie &amp; Foreman</b>.");
+    }else if(defectPct>4.5){
+      items.push("<b>Defect FI "+pct2(defectPct)+" artinya</b> dari "+fmt(qty)+" pcs Qty Check, "+fmt(fi)+" pcs defect (OK Repair + NC). Ini <b>di atas target 4,5%</b>, walaupun belum melewati batas wajib lapor 5% — tetap harus dipantau ketat dan dilaporkan kalau berulang.");
+    }else{
+      items.push("<b>Defect FI "+pct2(defectPct)+" artinya</b> dari "+fmt(qty)+" pcs Qty Check, "+fmt(fi)+" pcs defect (OK Repair + NC). Ini <b>masih di dalam target defect 4,5%</b>.");
+    }
+  }else{
+    items.push("<b>Persen defect FI belum bisa dihitung</b> karena Qty Check dan OK Tanpa Repair belum diisi. Isi salah satu saja: Qty Check adalah total part yang diperiksa di FI, OK Tanpa Repair adalah part yang lolos OK langsung tanpa repair — yang satu akan dihitung dari yang lain.");
+  }
+
+  if(mismatch){
+    items.push("<b>Angka belum nyambung:</b> OK Tanpa Repair ("+fmt(oktr)+") + Defect FI ("+fmt(fi)+") = "+fmt(oktr+fi)+", tapi Qty Check diisi "+fmt(qty)+", selisih "+fmt(Math.abs(qty-oktr-fi))+" pcs. Padahal rumusnya <b>Qty Check = OK Tanpa Repair + Defect FI (OK Repair + NC)</b>, jadi salah satu angka pasti salah isi. Kalau OK Tanpa Repair dan Defect FI yang benar, Qty Check seharusnya "+fmt(oktr+fi)+". Kalau Qty Check dan Defect FI yang benar, OK Tanpa Repair seharusnya "+fmt(qty-fi)+"."+(qty-fi<0?" Angka terakhir itu negatif, artinya Defect FI-nya sendiri sudah melebihi Qty Check — itu tidak mungkin, jadi pasti ada angka yang keliru.":"")+" Cek form kertas/tally per Jam untuk tahu angka mana yang salah — jangan dipaksa nyambung di laporan.");
+  }else if(qtyDerived){
+    items.push("<b>Qty Check "+fmt(qty)+" pcs adalah hasil hitung</b> dari OK Tanpa Repair ("+fmt(oktr)+") + Defect FI ("+fmt(fi)+"), karena kolom Qty Check tidak diisi. OK Tanpa Repair "+fmt(oktr)+" pcs artinya part sebanyak itu lolos OK langsung tanpa repair.");
+  }else if(qty!=null&&oktr!=null){
+    items.push("<b>Angka FI nyambung:</b> OK Tanpa Repair ("+fmt(oktr)+" pcs part lolos OK langsung tanpa repair) + Defect FI ("+fmt(fi)+") = "+fmt(oktr+fi)+", sama dengan Qty Check. Jadi pembagian part OK dan defect di FI sudah konsisten.");
+  }else if(qty!=null){
+    items.push("<b>OK Tanpa Repair "+fmt(qty-fi)+" pcs adalah hasil hitung</b> dari Qty Check ("+fmt(qty)+") − Defect FI ("+fmt(fi)+"), karena kolom OK Tanpa Repair tidak diisi. Artinya part sebanyak itu lolos OK langsung tanpa repair.");
+  }
+
+  if(nc!=null){
+    items.push("<b>NC "+fmt(nc)+" pcs</b> adalah part defect yang tidak bisa direpair/dinyatakan tidak OK, sehingga OK Repair = Defect FI − NC = "+fmt(fi-nc)+" pcs."+(qty?" NC-nya "+pct2(nc/qty*100)+" dari Qty Check"+(nc/qty*100>=5?", sudah ≥5% sehingga wajib cek line bersama QC + Produksi":"")+", dan Total Qty OK = Qty Check − NC = "+fmt(qty-nc)+" pcs.":""));
+  }
+
+  if(out!=null&&out>0){
+    items.push("<b>Outflow "+fmt(out)+" pcs hanya memo:</b> part outflow sudah termasuk di dalam OK Repair, jadi <b>tidak dikurangkan dan tidak dihitung beda</b> dari angka di atas — angkanya ikuti form kertas apa adanya. Karena ada outflow, wajib <b>sortir ulang + penjelasan tertulis</b> dari pihak terkait.");
+  }else if(out===0){
+    items.push("<b>Outflow 0</b> artinya tidak ada part defect yang keluar dari aliran normal pada periode ini.");
+  }else{
+    items.push("<b>Outflow belum diisi.</b> Kalau ada, isi sesuai form kertas apa adanya — outflow hanya memo karena sudah termasuk OK Repair, tidak dikurangkan dari hitungan mana pun.");
+  }
+
+  if(mismatch||fiMelebihiQty){
+    actions.push("<b>Betulkan dulu angka yang belum nyambung</b> — samakan CIL, Defect FI, OK Tanpa Repair, dan Qty Check dengan form kertas/tally per Jam sebelum angka ini dipakai untuk laporan.");
+  }
+  if(!sehat){
+    actions.push("<b>Telusuri selisih "+fmt(Math.abs(gap))+" pcs itu per part, mold, dan shift/Jam</b> — cari part dengan selisih terbesar, lalu cek tally CIL, catatan finishing, dan tally FI di Jam tersebut. Laporkan hasilnya ke <b>Kasie/Foreman</b> dengan menyebut part + mold + qty + shift/Jam.");
+  }
+  if(defectPct!=null&&defectPct>5){
+    actions.push("<b>Temuan defect di atas 5% wajib lapor ke Kasie &amp; Foreman</b> — sampaikan persen defect, part/mold penyumbang terbesar, dan tindakan sortir/repair yang sudah jalan.");
+  }else if(defectPct!=null&&defectPct>4.5){
+    actions.push("Defect di atas target 4,5%: <b>perketat pengecekan dan pantau per Jam</b>; kalau berulang atau naik melewati 5%, laporkan ke Kasie &amp; Foreman.");
+  }
+  if(out!=null&&out>0){
+    actions.push("Ada outflow "+fmt(out)+" pcs: lakukan <b>sortir ulang</b> dan minta <b>penjelasan tertulis</b> dari pihak terkait.");
+  }
+  if(sehat&&!mismatch&&(defectPct==null||defectPct<=4.5)){
+    actions.push("Kondisi tercatat sehat dan dalam target — <b>lanjut pantau per Jam</b>, pastikan selisih CIL/FI tetap menyebar rata dan tidak menumpuk di satu part/shift.");
+  }
+  if(!actions.length){
+    actions.push("Pantau angka berikutnya per Jam dan laporkan ke Kasie/Foreman kalau temuan defect berulang.");
+  }
+
+  return "<div class='explain'><h3>Penjelasan</h3><ul><li>"+items.join("</li><li>")+"</li></ul>"
+    +"<h3>Tindakan</h3><ol><li>"+actions.join("</li><li>")+"</li></ol></div>";
+}
 function calcHtml(cil,fi,nc,out,qty,oktr){
   var gap=fi-cil, gapPct=cil?Math.abs(gap)/cil*100:0;
-  var sehat=gapPct<5;
+  var sehat=cil>0?gapPct<5:fi===0;
   var qtyDerived=false;
   if(qty==null&&oktr!=null){qty=oktr+fi;qtyDerived=true}
   var rows="<tr><td>Gap (FI − CIL)</td><td>"+(gap>0?"+":"")+fmt(gap)+" pcs ("+gapPct.toFixed(1).replace(".",",")+"%)</td></tr>";
@@ -397,7 +494,8 @@ function calcHtml(cil,fi,nc,out,qty,oktr){
   var verdict=sehat
     ?"<div class='alert green'><b>Gap SEHAT</b> — di bawah 5% dari total CIL. Pastikan juga selisihnya menyebar rata, tidak menumpuk di satu part/shift.</div>"
     :"<div class='alert red'><b>Gap TIDAK SEHAT</b> — 5% atau lebih dari total CIL. Telusuri part dengan selisih terbesar per shift; penyebab umum: finishing lupa mencatat atau tally CIL terlewat saat conveyor menumpuk.</div>";
-  return "<p>Hasil hitung defect CIL <b>"+fmt(cil)+"</b> vs defect FI <b>"+fmt(fi)+"</b>:</p><table>"+rows+"</table>"+verdict;
+  return "<p>Hasil hitung defect CIL <b>"+fmt(cil)+"</b> vs defect FI <b>"+fmt(fi)+"</b>:</p><table>"+rows+"</table>"+verdict
+    +explainHtml(cil,fi,nc,out,qty,oktr,qtyDerived);
 }
 
 function ask(text){
@@ -439,7 +537,7 @@ document.getElementById("calcBtn").addEventListener("click",function(){
   if(cil==null||fi==null){box.innerHTML="Isi dulu <b>Total defect CIL</b> dan <b>Defect FI (OK Repair + NC)</b>.";return}
   var qtyDerived=false;
   if(qty==null&&okTR!=null){qty=okTR+fi;qtyDerived=true}
-  var gap=fi-cil,gapPct=cil?Math.abs(gap)/cil*100:0,sehat=gapPct<5;
+  var gap=fi-cil,gapPct=cil?Math.abs(gap)/cil*100:0,sehat=cil>0?gapPct<5:fi===0;
   box.className="result show "+(sehat?"ok":"bad");
   var rows="<tr><td>Gap (FI − CIL)</td><td>"+(gap>0?"+":"")+fmt(gap)+" ("+gapPct.toFixed(1).replace(".",",")+"%)</td></tr>";
   if(qty){
@@ -447,16 +545,15 @@ document.getElementById("calcBtn").addEventListener("click",function(){
     rows+="<tr><td>Defect FI % dari Qty Check (target ≤4,5%)</td><td>"+defectPct.toFixed(2).replace(".",",")+"%</td></tr>"
       +"<tr><td>OK Tanpa Repair"+(okTR==null?" (Qty Check − Defect FI)":"")+"</td><td>"+fmt(okTR!=null?okTR:qty-fi)+"</td></tr>"
       +(qtyDerived?"<tr><td>Qty Check FI (OK Tanpa Repair + Defect FI)</td><td>"+fmt(qty)+"</td></tr>":"");
-    if(defectPct>5)rows+="<tr><td colspan='2'><b>Temuan defect di atas 5% → wajib lapor ke Kasie &amp; Foreman.</b></td></tr>";
-    if(okTR!=null&&!qtyDerived&&okTR+fi!==qty)rows+="<tr><td colspan='2'><b>Angka belum nyambung: OK Tanpa Repair + Defect FI = "+fmt(okTR+fi)+", tapi Qty Check diisi "+fmt(qty)+" (selisih "+fmt(Math.abs(qty-okTR-fi))+"). Cek lagi angkanya.</b></td></tr>";
+    if(defectPct>5)rows+="<tr><td class='note' colspan='2'>Temuan defect di atas 5% → wajib lapor ke Kasie &amp; Foreman.</td></tr>";
+    if(okTR!=null&&!qtyDerived&&okTR+fi!==qty)rows+="<tr><td class='note' colspan='2'>Angka belum nyambung: OK Tanpa Repair + Defect FI = "+fmt(okTR+fi)+", tapi Qty Check diisi "+fmt(qty)+" (selisih "+fmt(Math.abs(qty-okTR-fi))+"). Cek lagi angkanya.</td></tr>";
   }
   if(outflow!=null){
     rows+="<tr><td>Outflow (memo, tidak dikurang)</td><td>"+fmt(outflow)+"</td></tr>";
-    if(outflow>0)rows+="<tr><td colspan='2'><b>Ada outflow → sortir ulang + penjelasan tertulis.</b></td></tr>";
+    if(outflow>0)rows+="<tr><td class='note' colspan='2'>Ada outflow → sortir ulang + penjelasan tertulis.</td></tr>";
   }
   box.innerHTML="<b class='big'>Gap "+(sehat?"Sehat":"Tidak Sehat")+"</b><table>"+rows+"</table>"
-    +(sehat?"<div>Selisih di bawah 5% CIL — cek juga sebarannya per part.</div>"
-           :"<div>Selisih ≥5% CIL — telusuri part terbesar, laporkan ke Kasie/Foreman.</div>");
+    +explainHtml(cil,fi,null,outflow,qty,okTR,qtyDerived);
 });
 
 /* ---------- composer / reset / greeting ---------- */
