@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Chatbot QC GIIC B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0e2a4e; --navy2:#123a6b; --blue:#1d6fd1; --sky:#dbeafe; --sky2:#eff6ff;
+  --orange:#f97316; --orange-bg:#fff3e8; --green:#15803d; --green-bg:#e7f6ec;
+  --red:#dc2626; --red-bg:#fdecec; --amber:#b45309; --amber-bg:#fdf3e0;
+  --bg:#eef2f7; --panel:#ffffff; --panel2:#f6f9fc; --ink:#14243c; --muted:#5b6b82;
+  --line:#d7e1ee; --bubble-bot:#ffffff; --bubble-user:#0e2a4e; --shadow:0 10px 30px rgba(14,42,78,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0a1422;--panel:#101e31;--panel2:#0d1930;--ink:#e8f0fa;--muted:#9db1c9;--line:#243a57;
+  --sky:#173a63;--sky2:#122a4a;--orange-bg:#3a2413;--green-bg:#123524;--red-bg:#3d1a1a;--amber-bg:#3a2c12;
+  --bubble-bot:#13253f;--bubble-user:#1d6fd1;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Barlow",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input{font:inherit}
+button{min-height:36px;cursor:pointer}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* layout */
+.app{max-width:1240px;margin:0 auto;padding:14px 14px 0;display:grid;grid-template-columns:330px 1fr;gap:14px;height:100dvh;max-height:100dvh}
+@media(max-width:860px){.app{display:flex;flex-direction:column;height:auto;max-height:none;padding:10px 10px 0}.chatwrap{order:-1}}
+.side>*{flex:none}
+
+/* sidebar */
+.side{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding-bottom:14px;scrollbar-width:thin}
+@media(max-width:860px){.side{overflow:visible;padding-bottom:0}}
+.banner{background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,#1a4f8f);color:#fff;border-radius:16px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.banner:after{content:"";position:absolute;right:-34px;top:-34px;width:130px;height:130px;border:18px solid rgba(249,115,22,.35);border-radius:50%}
+.banner .tag{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:.72rem;letter-spacing:.12em;padding:3px 9px;border-radius:99px;text-transform:uppercase}
+.banner h1{font-size:2.15rem;line-height:1.02;margin:10px 0 6px;text-transform:uppercase}
+.banner p{margin:0;color:#c7dcf5;font-size:.94rem;line-height:1.45;max-width:26ch}
+.status-row{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+.stat{flex:1;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.02rem}
+.stat span{font-size:.72rem;color:#bcd4f2;text-transform:uppercase;letter-spacing:.06em}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.card h2{font-size:1.25rem;text-transform:uppercase;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:.88rem;margin:0 0 10px;line-height:1.4}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.topic{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:64px}
+.topic:hover,.topic:focus-visible{border-color:var(--blue);outline:none}
+.topic b{font-size:.95rem}
+.topic span{font-size:.78rem;color:var(--muted);line-height:1.3}
+.topic .dot{width:9px;height:9px;border-radius:50%;margin-bottom:2px}
+
+/* calculator */
+.calc label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin:10px 0 4px}
+.calc input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);padding:8px 12px;font-family:"IBM Plex Mono",monospace;font-size:1rem}
+.calc input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:11px;padding:10px 16px;font-weight:700;min-height:44px}
+.btn-primary{background:var(--orange);color:#fff;width:100%;margin-top:14px}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.result{margin-top:12px;border-radius:12px;padding:12px;display:none;font-size:.92rem;line-height:1.55}
+.result.show{display:block}
+.result.ok{background:var(--green-bg);border:1px solid var(--green)}
+.result.bad{background:var(--red-bg);border:1px solid var(--red)}
+.result.warn{background:var(--amber-bg);border:1px solid var(--amber)}
+.result b.big{font-family:"Barlow Condensed",sans-serif;font-size:1.35rem;text-transform:uppercase}
+.result table{width:100%;border-collapse:collapse;margin-top:6px}
+.result td{padding:3px 0;vertical-align:top}
+.result td:last-child{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+
+/* chat */
+.chatwrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+@media(max-width:860px){.chatwrap{height:calc(100dvh - 12px);min-height:560px}}
+.chat-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.avatar{width:42px;height:42px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.05rem;flex:none;position:relative}
+.avatar:after{content:"";position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid var(--panel2)}
+.chat-head h2{font-size:1.35rem;text-transform:uppercase;line-height:1}
+.chat-head p{margin:2px 0 0;color:var(--muted);font-size:.84rem}
+.chat-head .spacer{flex:1}
+.icon-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.86rem;min-height:40px}
+
+.messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.msg{max-width:min(78%,640px);padding:11px 14px;border-radius:16px;line-height:1.55;font-size:.97rem;overflow-wrap:anywhere}
+.msg.bot{background:var(--bubble-bot);border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
+.msg.user{background:var(--bubble-user);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.msg p{margin:0 0 8px}.msg p:last-child{margin-bottom:0}
+.msg ul,.msg ol{margin:4px 0 8px;padding-left:20px}
+.msg li{margin:3px 0}
+.msg .formula{background:var(--sky2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:"IBM Plex Mono",monospace;font-size:.88rem;margin:8px 0;line-height:1.7}
+.msg .alert{border-radius:10px;padding:9px 12px;margin:8px 0}
+.msg .alert.red{background:var(--red-bg)} .msg .alert.green{background:var(--green-bg)} .msg .alert.amber{background:var(--amber-bg)}
+.msg table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem}
+.msg th,.msg td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.msg th{background:var(--sky)}
+.followups{display:flex;flex-wrap:wrap;gap:7px;align-self:flex-start;max-width:92%}
+.chip{border:1px solid var(--blue);color:var(--blue);background:var(--sky2);border-radius:99px;padding:7px 13px;font-size:.86rem;font-weight:600;min-height:36px}
+.chip:hover{background:var(--sky)}
+.typing{align-self:flex-start;background:var(--bubble-bot);border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:5px;padding:12px 16px;display:flex;gap:5px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none}.messages{scroll-behavior:auto}}
+
+.quick{padding:10px 14px 2px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:7px}
+.quick .chip{border-color:var(--line);color:var(--ink);background:var(--panel2);font-weight:500}
+.composer{display:flex;gap:9px;padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.composer input{flex:1;min-height:48px;border:1.5px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--ink);padding:10px 14px;font-size:1rem;min-width:0}
+.composer input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+.send{background:var(--navy);color:#fff;border:0;border-radius:13px;padding:0 20px;font-weight:700;min-height:48px;flex:none}
+.send:hover{background:var(--navy2)}
+.hint{padding:0 16px 10px;color:var(--muted);font-size:.78rem;margin:0}
+@media(max-width:620px){.msg{max-width:90%}.banner h1{font-size:1.8rem}.send{padding:0 15px}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <section class="banner">
+      <span class="tag">Dept. QC · GIIC B</span>
+      <h1>Asisten QC<br>GIIC B</h1>
+      <p>Tanya soal defect, CIL/FI, andon, gap, dan aturan sortir — dijawab dari aturan kerja tim QC GIIC B.</p>
+      <div class="status-row">
+        <div class="stat"><b>4,5%</b><span>Target defect</span></div>
+        <div class="stat"><b>&lt;5%</b><span>Gap sehat</span></div>
+        <div class="stat"><b>12</b><span>Mold dipantau</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Topik cepat</h2>
+      <p class="sub">Ketuk topik, langsung dijawab di chat.</p>
+      <div class="topic-grid" id="topics"></div>
+    </section>
+
+    <section class="card calc">
+      <h2>Kalkulator CIL / FI</h2>
+      <p class="sub">Hitung gap, status sehat/tidak, NC%, dan pembagian OK No Repair / OK Repair.</p>
+      <div class="row">
+        <div><label for="inCil">Total defect CIL (pcs)</label><input id="inCil" inputmode="numeric" placeholder="cth: 1205"></div>
+        <div><label for="inFi">Defect di FI: OK Repair + NC</label><input id="inFi" inputmode="numeric" placeholder="cth: 1729"></div>
+      </div>
+      <div class="row">
+        <div><label for="inQty">Qty Check FI (pcs)</label><input id="inQty" inputmode="numeric" placeholder="cth: 3888"></div>
+        <div><label for="inNc">NC (pcs)</label><input id="inNc" inputmode="numeric" placeholder="cth: 195"></div>
+      </div>
+      <button class="btn btn-primary" id="calcBtn" type="button">Hitung</button>
+      <div class="result" id="calcResult" role="status"></div>
+    </section>
+
+    <section class="card">
+      <h2>Alur part</h2>
+      <p class="sub" style="margin-bottom:0">
+        <b>CIL</b> (Inspection 1) tally defect per mold →
+        <b>Finishing</b> repair &amp; sortir →
+        <b>FI</b> (Inspection 2) Qty Check akhir.
+        Angka andon diperbarui tiap Jam.
+      </p>
+    </section>
+  </aside>
+
+  <main class="chatwrap" aria-label="Chatbot QC GIIC B">
+    <div class="chat-head">
+      <div class="avatar" aria-hidden="true">QC</div>
+      <div>
+        <h2>Chatbot QC</h2>
+        <p>Defect · CIL/FI · Andon · Sortir</p>
+      </div>
+      <div class="spacer"></div>
+      <button class="icon-btn" id="resetBtn" type="button">Mulai ulang</button>
+    </div>
+
+    <div class="messages" id="messages" aria-live="polite"></div>
+
+    <div class="quick" id="quick"></div>
+    <form class="composer" id="composer">
+      <input id="input" type="text" autocomplete="off" placeholder="Tanya di sini… cth: kenapa keropos?" aria-label="Ketik pertanyaan">
+      <button class="send" type="submit">Kirim</button>
+    </form>
+    <p class="hint">Bisa juga ketik angka langsung, cth: “gap cil 1205 fi 1729”.</p>
+  </main>
+</div>
+
+<script>
+"use strict";
+var messagesEl=document.getElementById("messages");
+var inputEl=document.getElementById("input");
+
+/* ---------- Knowledge base: aturan & temuan QC GIIC B ---------- */
+var KB=[
+{id:"keropos",keys:["keropos","poros","berlubang dalam","foam kosong","sarang"],
+ title:"Penyebab keropos",
+ html:"<p><b>Keropos</b> muncul karena operator baru <b>menutup mold terlambat</b> setelah injeksi. Foam keburu mengembang sebelum mold ter-clamp rapat, jadi bagian dalam part berongga.</p><ul><li>Dari luar tertutup <b>parting line yang tebal</b> — di CIL kelihatan OK.</li><li>Baru ketahuan saat <b>disanding di finishing</b>: permukaan terbuka, rongganya kelihatan.</li><li>Terjadi di <b>semua 12 mold</b> → ini soal <b>timing operator</b>, bukan mold tertentu.</li></ul><div class='alert amber'><b>Penting:</b> finishing/sender hanya <b>mengungkap</b> keropos, bukan menciptakannya. Checker CIL tidak salah — defect-nya memang tersembunyi.</div><p><b>Tindakan:</b> ingatkan operator tutup mold tepat waktu setelah injeksi, dan sortir ulang 100% di Finishing Good sebelum FI, periksa parting line part per part.</p>",
+ follow:["Cara sortir ulang di Finishing Good?","Apa itu parting line?","Defect yang sama 2 shift, tindakannya?"]},
+
+{id:"void",keys:["void","kosong","rongga"],
+ title:"Void",
+ html:"<p><b>Void</b> adalah rongga/kekosongan di dalam part — foam tidak mengisi penuh. Di tally CIL, Void dan Keropos dicatat terpisah per mold (contoh 14 Des: Void 766 pcs, Keropos 408 pcs dari total CIL 1.205).</p><p>Kalau Void melonjak di satu mold, catat mold + nama part-nya, lalu laporkan — jangan hanya sebut mold saja. Kalau defect yang sama berulang 2 shift di mold yang sama, mold di-<b>HOLD</b> sampai dicek MTC Mold.</p>",
+ follow:["Kenapa keropos?","Aturan HOLD mold?","Cara baca tally CIL?"]},
+
+{id:"parting",keys:["parting line","parting","garis belah","sambungan mold"],
+ title:"Parting line",
+ html:"<p><b>Parting line</b> adalah garis sambungan dua belahan mold di permukaan part. Kalau mold ditutup terlambat, foam yang sudah mengembang terdorong keluar dan parting line jadi <b>tebal</b>.</p><div class='alert amber'>Parting line tebal = <b>tanda bahaya</b>: di baliknya sering tersembunyi keropos. Part seperti ini jangan langsung lolos — periksa, dan saat sortir di Finishing Good cek area ini part per part.</div>",
+ follow:["Kenapa keropos?","Cara sortir ulang di Finishing Good?"]},
+
+{id:"rusty",keys:["rusty","karat","stay karat","berkarat"],
+ title:"Rusty stay",
+ html:"<p>Issue <b>rusty (karat) pada stay 2ND dan 3RD</b>. Tindakan sortir:</p><ol><li>Sortir 100% di <b>Finishing Good, komponen, dan NKS</b>.</li><li>Part rusty <b>ditahan (HOLD), tidak boleh dikirim</b>.</li><li>Cari dan periksa penyebab karatnya.</li><li>Hanya part yang dinyatakan <b>OK oleh QC</b> yang boleh jalan/kirim.</li></ol><p>Catat qty rusty hasil sortir per part supaya bisa dilaporkan ke Leader.</p>",
+ follow:["Aturan HOLD?","Cara sortir ulang di Finishing Good?","Eskalasi ke siapa?"]},
+
+{id:"cilfi",keys:["beda cil","cil dan fi","cil fi","inspection 1","inspection 2","apa itu cil","apa itu fi","cil itu","fi itu"],
+ title:"Beda CIL dan FI",
+ html:"<p><b>CIL = Inspection 1.</b> Tugasnya <b>tally defect per mold</b> — rincian defect-nya dari sini. CIL tidak punya kolom qty total.</p><p><b>FI = Inspection 2</b> (final). Dari sini keluar <b>Qty Check</b> (total part yang diperiksa), OK No Repair, OK Repair, NC, dan Outflow.</p><div class='formula'>FI memberi totalnya (Qty Check)<br>CIL memberi rincian defect-nya</div><p>Karena itu angka CIL dan FI harus nyambung. Kalau selisihnya besar, itu yang disebut <b>gap</b>.</p>",
+ follow:["Gap sehat itu berapa?","Cara isi form FI?","Apa itu Qty Check?"]},
+
+{id:"gap",keys:["gap","selisih cil","sehat","tidak sehat"],
+ title:"Gap CIL vs FI",
+ html:"<p><b>Gap</b> = selisih defect tercatat di <b>CIL</b> vs defect tercatat di <b>FI</b> (OK Repair + NC) — bukan vs Qty Check. Ini penanda apakah pencatatan dua sisi nyambung atau ada yang lolos/tidak tercatat.</p><div class='formula'>Gap = defect FI (OK Repair + NC) − defect CIL<br>Gap % = |gap| ÷ total CIL × 100%</div><div class='alert green'><b>SEHAT:</b> selisih di bawah 5% dari total CIL <b>dan</b> menyebar rata di semua part.</div><div class='alert red'><b>TIDAK SEHAT:</b> selisih 5% atau lebih, <b>atau</b> menumpuk di satu part/shift saja — walau persennya kecil.</div><p>Contoh nyata: 14 Des CIL 1.205 vs defect FI 1.729 → gap +524 (+43,5%) tidak sehat; 15 Des gap +1.010 (+72,5%) juga tidak sehat. Gap besar biasanya berarti ada part yang tidak tercatat di salah satu sisi, misalnya finishing lupa mencatat.</p><p>Coba hitung sendiri pakai <b>Kalkulator CIL/FI</b> di samping, atau ketik: <i>gap cil 1205 fi 1729</i>.</p>",
+ follow:["Kenapa gap bisa besar?","Cara isi form FI?","Target defect berapa?"]},
+
+{id:"gapcause",keys:["gap besar","kenapa gap","penyebab gap","tidak tercatat","lupa catat","lupa mencatat","finishing lupa"],
+ title:"Penyebab gap besar",
+ html:"<p>Penyebab gap yang sudah terkonfirmasi di GIIC B:</p><ul><li><b>Finishing lupa mencatat</b> — part sudah direpair/dikirim tapi tidak masuk catatan, jadi FI lebih besar dari CIL.</li><li><b>Conveyor menumpuk (pileup)</b> di meja CIL — checker keteteran dan tally terlewat.</li><li>Part CIL lebih besar dari FI → ada part yang berhenti di tengah / belum sampai FI.</li></ul><p>Kalau gap menumpuk di satu part (mis. 3RD, RB, FR 5H), telusuri part itu dulu per shift — di situlah bocornya.</p>",
+ follow:["Gap sehat itu berapa?","Conveyor menumpuk, solusinya?","Eskalasi ke siapa?"]},
+
+{id:"formfi",keys:["isi form fi","cara isi fi","form fi","pengisian fi","ok no repair","ok repair","rumus fi","hitung ok"],
+ title:"Cara isi form FI",
+ html:"<p>Rumus pengisian FI (pakai kata penuh, jangan singkatan):</p><div class='formula'>OK Repair = CIL − NC<br>OK No Repair = Qty Check − CIL<br>NC = Qty Check − OK No Repair − OK Repair<br>Total Qty OK = Qty Check − NC</div><ul><li><b>Outflow hanya memo</b> — tidak dikurangkan di mana pun, karena part-nya sudah kembali masuk OK Repair. Angka Outflow ikuti form kertas apa adanya.</li><li>Semua sel harus terisi, tidak boleh ada “?”.</li><li>Kalau split per part tidak diketahui, bagi proporsional dari total shift.</li></ul><div class='alert amber'>Rumus lama <i>OK Repair = CIL − Outflow</i> itu <b>salah</b> — jangan dipakai.</div>",
+ follow:["Apa itu outflow?","Apa itu NC?","Gap sehat itu berapa?"]},
+
+{id:"outflow",keys:["outflow"],
+ title:"Outflow",
+ html:"<p><b>Outflow</b> adalah part defect yang keluar dari aliran normal (mis. dikirim untuk repair di luar / ditemukan di luar line). Aturannya:</p><ul><li>Di form FI, Outflow <b>hanya memo</b> — tidak dikurangkan dari hitungan mana pun, karena part-nya sudah kembali terhitung di OK Repair.</li><li>Angkanya <b>ikuti form kertas apa adanya</b>, jangan diubah.</li><li>Ada outflow → wajib <b>sortir ulang + penjelasan tertulis</b> dari pihak terkait.</li></ul>",
+ follow:["Cara isi form FI?","Apa itu NC?"]},
+
+{id:"nc",keys:["nc","not good","reject","target defect","defect rate","persen defect"],
+ title:"NC dan target defect",
+ html:"<p><b>NC</b> = part yang tidak bisa direpair / dinyatakan tidak OK. Persennya:</p><div class='formula'>NC % = NC ÷ Qty Check × 100%</div><ul><li><b>Target defect: 4,5%</b> (turun dari 5%).</li><li><b>NC ≥ 5%</b> → wajib <b>cek line bersama</b> QC + Produksi.</li><li>Defect temuan <b>≥ 100 pcs/hari</b> → buat <b>laporan formal</b> tembusan atasan.</li></ul><p>Hitung cepat pakai Kalkulator CIL/FI di samping.</p>",
+ follow:["Cara isi form FI?","Kapan mold di-HOLD?","Eskalasi ke siapa?"]},
+
+{id:"qtycheck",keys:["qty check","quantity check","total check"],
+ title:"Qty Check",
+ html:"<p><b>Qty Check</b> adalah total part yang diperiksa di FI (Inspection 2) — angka totalnya dari FI, sedangkan rincian defect-nya dari tally CIL.</p><div class='formula'>Total Qty OK = Qty Check − NC<br>OK No Repair = Qty Check − CIL</div><p>Di tally FI, Qty Check terhitung otomatis dari OK No Repair + OK Repair + NC.</p>",
+ follow:["Cara isi form FI?","Beda CIL dan FI?"]},
+
+{id:"andon",keys:["andon","papan angka","kartu angka","display"],
+ title:"Andon",
+ html:"<p><b>Andon manual</b> di depan meja checker (30 × 32 cm) menampilkan angka <b>OK dan NC Repair per Jam</b>, supaya kondisi line kelihatan sekilas oleh semua orang.</p><ul><li>Perbarui kartu angka <b>setiap Jam</b> (Jam 1–4 dan OT) mengikuti tally FI.</li><li>Kartu angka dicetak A3 landscape, ukuran kartu ±81 × 62 mm, satu ukuran untuk semua kantong.</li><li>Alat checker (stempel, tinta, spidol &amp; pulpen) di wadah impraboard hijau kanan atas meja.</li></ul><p>Angka andon harus sama dengan tally — kalau beda, yang dibetulkan andon-nya, bukan tally-nya.</p>",
+ follow:["Tally FI per Jam bagaimana?","Cara isi form FI?"]},
+
+{id:"tally",keys:["tally","jam 1","per jam","checker siapa","siapa checker","rizki","wahyu","diki","apri"],
+ title:"Tally FI dan checker",
+ html:"<p><b>Tally FI</b> dicatat per <b>Jam 1–4 dan OT</b> dengan kolom: OK No Repair, OK Repair, dan Outflow — Qty Check terhitung otomatis. Delapan part dicatat terpisah.</p><p>Checker FI: <b>Rizki, Wahyu, Diki, Apri</b>. Leader QC: <b>James (bos)</b>; atasan langsung: <b>Leo (Foreman)</b>.</p><p>Di CIL, tally defect dicatat <b>per mold</b> dan selalu sebutkan <b>nama part</b> di samping mold-nya, jangan mold saja.</p>",
+ follow:["Cara isi form FI?","Andon itu apa?","Cara baca tally CIL?"]},
+
+{id:"tallycil",keys:["baca tally cil","tally cil","tally per mold"],
+ title:"Baca tally CIL",
+ html:"<p>Tally CIL = hitungan defect <b>per mold</b>, dipecah per jenis defect (Void, Keropos, dll.). Cara bacanya:</p><ol><li>Lihat mold dengan defect terbanyak — selalu pasangkan dengan <b>nama part</b>-nya.</li><li>Bandingkan antar-shift: defect sama di mold sama selama <b>2 shift</b> → mold HOLD.</li><li>Jumlahkan total CIL, lalu sandingkan dengan FI untuk melihat <b>gap</b>.</li></ol><p>Ingat: CIL tidak punya qty total — totalnya dari Qty Check FI.</p>",
+ follow:["Gap sehat itu berapa?","Kapan mold di-HOLD?"]},
+
+{id:"sortir",keys:["sortir","finishing good","sortir ulang","re-sort","resort"],
+ title:"Sortir ulang Finishing Good",
+ html:"<p>Action <b>sortir ulang 100% di Finishing Good sebelum FI</b>:</p><ol><li>Periksa <b>parting line dan keropos part per part</b>, bukan sampling.</li><li>Part defect dikembalikan ke <b>repair</b>, tidak lanjut ke FI.</li><li>Hasil sortir dilaporkan <b>per Jam</b>.</li><li>Defect berulang di part/mold yang sama → laporkan ke <b>QC di Jam yang sama</b>, jangan tunggu akhir shift.</li></ol><p>Untuk rusty stay, sortir juga di komponen dan NKS; part rusty ditahan, hanya yang OK dari QC yang boleh kirim.</p>",
+ follow:["Kenapa keropos?","Rusty stay tindakannya?","Andon itu apa?"]},
+
+{id:"hold",keys:["hold","tahan part","mold hold","kapan hold","aturan hold"],
+ title:"Aturan HOLD",
+ html:"<p>Aturan QC terhadap Produksi:</p><ul><li>QC yang memutuskan status <b>OK / OK Repair / NC / HOLD</b> berdasarkan data CIL/FI.</li><li>Part <b>HOLD</b> hanya boleh dilepas dengan <b>rilis tertulis dari QC</b>.</li><li>Produksi <b>tidak boleh</b> mengubah keputusan QC sepihak.</li><li>Defect sama <b>2 shift di mold yang sama</b> → mold <b>HOLD</b> sampai dicek <b>MTC Mold</b>.</li><li><b>NC ≥ 5%</b> → cek line bersama. Ada <b>outflow</b> → sortir ulang + penjelasan tertulis.</li><li>Defect <b>≥ 100 pcs/hari</b> → laporan formal tembusan atasan.</li></ul>",
+ follow:["Eskalasi ke siapa?","Target defect berapa?"]},
+
+{id:"eskalasi",keys:["eskalasi","lapor ke siapa","atasan","leo","leader","bos siapa"],
+ title:"Eskalasi",
+ html:"<p>Jalur eskalasi QC GIIC B:</p><ol><li>Temuan di line → <b>Leader QC (James)</b>, di Jam yang sama untuk defect berulang.</li><li>Laporan formal &amp; eskalasi → <b>Leo (Foreman)</b>, atasan langsung Leader.</li><li>Defect ditemukan di customer → beri tahu <b>Tim Incoming</b> supaya part yang sama dicek dan ditahan di incoming goods.</li></ol><p>Saat melapor, selalu sertakan: <b>part + mold + qty + shift/Jam</b>. Angka tanpa part dan mold sulit ditindaklanjuti.</p>",
+ follow:["Aturan HOLD?","Gap sehat itu berapa?"]},
+
+{id:"conveyor",keys:["conveyor","pileup","menumpuk","keteteran","pembatas"],
+ title:"Conveyor menumpuk",
+ html:"<p>Kalau part <b>menumpuk di conveyor</b> meja CIL, checker keteteran dan <b>tally terlewat</b> — ini salah satu penyebab gap CIL vs FI.</p><ul><li>Jangan biarkan tumpukan melewati meja checker tanpa tally.</li><li>Kalau aliran terlalu deras, minta line menahan sebentar daripada tally hilang.</li><li>Pembatas conveyor CIL membantu part tidak saling dorong masuk area checker.</li></ul>",
+ follow:["Kenapa gap bisa besar?","Cara baca tally CIL?"]},
+
+{id:"part",keys:["nama part","part apa","fr 4l","fr 5h","3rd","2nd","rb"],
+ title:"Part yang dipantau",
+ html:"<p>Part yang sering muncul di laporan GIIC B antara lain <b>FR 4L, FR 5H, 3RD, 2ND, dan RB</b> — termasuk stay 2ND/3RD untuk issue rusty.</p><p>Di laporan, masalah selalu disebut sebagai <b>part + mold</b> (contoh: gap terbesar pernah di 3RD, RB, dan FR 5H), bukan mold saja, supaya tindak lanjutnya jelas.</p>",
+ follow:["Gap sehat itu berapa?","Rusty stay tindakannya?"]},
+
+{id:"salam",keys:["halo","hai","hello","pagi","siang","malam","assalamualaikum"],
+ title:"Salam",
+ html:"<p>Halo! Saya asisten QC GIIC B. Tanya saja soal <b>defect</b> (keropos, void, rusty), <b>CIL/FI</b> (gap, form FI, NC), <b>andon</b>, atau <b>sortir &amp; HOLD</b>.</p><p>Contoh: <i>“kenapa keropos?”</i>, <i>“gap sehat berapa?”</i>, atau ketik angka: <i>“gap cil 1205 fi 1729”</i>.</p>",
+ follow:["Kenapa keropos?","Gap sehat itu berapa?","Cara isi form FI?"]}
+];
+
+var TOPICS=[
+ {q:"Kenapa keropos?",label:"Keropos",sub:"Penyebab & tindakan",color:"#f97316"},
+ {q:"Rusty stay tindakannya?",label:"Rusty stay",sub:"Sortir 2ND & 3RD",color:"#dc2626"},
+ {q:"Gap sehat itu berapa?",label:"Gap CIL/FI",sub:"Sehat vs tidak sehat",color:"#1d6fd1"},
+ {q:"Cara isi form FI?",label:"Form FI",sub:"Rumus OK & NC",color:"#15803d"},
+ {q:"Andon itu apa?",label:"Andon",sub:"Angka OK/NC per Jam",color:"#b45309"},
+ {q:"Aturan HOLD?",label:"HOLD",sub:"Kapan part/mold ditahan",color:"#7c3aed"}
+];
+var QUICK=["Beda CIL dan FI?","Apa itu outflow?","Target defect berapa?","Cara sortir ulang di Finishing Good?","Eskalasi ke siapa?"];
+
+/* ---------- chat rendering ---------- */
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function scrollDown(){messagesEl.scrollTop=messagesEl.scrollHeight}
+function addMsg(html,who){
+  var d=document.createElement("div");d.className="msg "+who;d.innerHTML=html;
+  messagesEl.appendChild(d);scrollDown();return d;
+}
+function addFollowups(list){
+  if(!list||!list.length)return;
+  var wrap=document.createElement("div");wrap.className="followups";
+  list.forEach(function(q){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=q;
+    b.addEventListener("click",function(){ask(q)});
+    wrap.appendChild(b);
+  });
+  messagesEl.appendChild(wrap);scrollDown();
+}
+function botReply(html,follow){
+  var t=document.createElement("div");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";
+  messagesEl.appendChild(t);scrollDown();
+  setTimeout(function(){t.remove();addMsg(html,"bot");addFollowups(follow)},420);
+}
+
+/* ---------- matching ---------- */
+function norm(s){return " "+s.toLowerCase().replace(/[^a-z0-9% ]+/g," ").replace(/\s+/g," ")+" "}
+function findAnswer(text){
+  var n=norm(text),best=null,bestScore=0;
+  KB.forEach(function(item){
+    var score=0;
+    item.keys.forEach(function(k){
+      if(n.indexOf(" "+k+" ")>-1||n.indexOf(" "+k)>-1)score+=k.split(" ").length*2;
+      else if(k.length>4&&n.indexOf(k)>-1)score+=1;
+    });
+    if(score>bestScore){bestScore=score;best=item}
+  });
+  return bestScore>0?best:null;
+}
+
+/* ---------- number parsing: "gap cil 1205 fi 1729 nc 195" ---------- */
+function parseNumbers(text){
+  var t=text.toLowerCase().replace(/\./g,"");
+  function grab(re){var m=t.match(re);return m?parseInt(m[1],10):null}
+  return{
+    cil:grab(/cil\D{0,6}(\d+)/),
+    fi:grab(/\bfi\D{0,6}(\d+)/),
+    nc:grab(/\bnc\D{0,6}(\d+)/),
+    out:grab(/outflow\D{0,6}(\d+)/),
+    qty:grab(/qty ?check\D{0,6}(\d+)/)
+  };
+}
+function fmt(n){return n.toLocaleString("id-ID")}
+function calcHtml(cil,fi,nc,out,qty){
+  var gap=fi-cil, gapPct=cil?Math.abs(gap)/cil*100:0;
+  var sehat=gapPct<5;
+  var rows="<tr><td>Gap (FI − CIL)</td><td>"+(gap>0?"+":"")+fmt(gap)+" pcs ("+gapPct.toFixed(1).replace(".",",")+"%)</td></tr>";
+  if(nc!=null){
+    rows+="<tr><td>OK Repair (defect FI − NC)</td><td>"+fmt(fi-nc)+" pcs</td></tr>";
+    if(qty){
+      var ncPct=nc/qty*100;
+      rows+="<tr><td>NC % dari Qty Check</td><td>"+ncPct.toFixed(2).replace(".",",")+"%"+(ncPct>=5?" — ≥5%, cek line bersama!":ncPct>4.5?" — di atas target 4,5%":" — dalam target")+"</td></tr>";
+      rows+="<tr><td>OK No Repair (Qty Check − defect FI)</td><td>"+fmt(qty-fi)+" pcs</td></tr>";
+      rows+="<tr><td>Total Qty OK (Qty Check − NC)</td><td>"+fmt(qty-nc)+" pcs</td></tr>";
+    }
+  }
+  if(out!=null)rows+="<tr><td>Outflow (memo, tidak dikurang)</td><td>"+fmt(out)+" pcs</td></tr>";
+  var verdict=sehat
+    ?"<div class='alert green'><b>Gap SEHAT</b> — di bawah 5% dari total CIL. Pastikan juga selisihnya menyebar rata, tidak menumpuk di satu part/shift.</div>"
+    :"<div class='alert red'><b>Gap TIDAK SEHAT</b> — 5% atau lebih dari total CIL. Telusuri part dengan selisih terbesar per shift; penyebab umum: finishing lupa mencatat atau tally CIL terlewat saat conveyor menumpuk.</div>";
+  return "<p>Hasil hitung defect CIL <b>"+fmt(cil)+"</b> vs defect FI <b>"+fmt(fi)+"</b>:</p><table>"+rows+"</table>"+verdict;
+}
+
+function ask(text){
+  text=(text||"").trim();if(!text)return;
+  addMsg("<p>"+esc(text)+"</p>","user");
+  var nums=parseNumbers(text);
+  if(nums.cil!=null&&nums.fi!=null){
+    botReply(calcHtml(nums.cil,nums.fi,nums.nc,nums.out,nums.qty),
+      ["Kenapa gap bisa besar?","Cara isi form FI?"]);
+    return;
+  }
+  var item=findAnswer(text);
+  if(item){botReply(item.html,item.follow);return}
+  botReply("<p>Maaf, itu di luar yang saya kuasai. Saya bisa jawab soal <b>defect</b> (keropos, void, parting line, rusty), <b>CIL/FI</b> (gap, form FI, NC, outflow, Qty Check), <b>andon &amp; tally</b>, serta <b>sortir, HOLD, dan eskalasi</b>.</p><p>Coba salah satu ini, atau ketik angka seperti <i>“gap cil 1205 fi 1729”</i>. Untuk hal di luar itu, tanya langsung ke Leader QC (James).</p>",
+    ["Kenapa keropos?","Gap sehat itu berapa?","Andon itu apa?","Aturan HOLD?"]);
+}
+
+/* ---------- sidebar topics & quick chips ---------- */
+var topicsEl=document.getElementById("topics");
+TOPICS.forEach(function(t){
+  var b=document.createElement("button");b.type="button";b.className="topic";
+  b.innerHTML="<span class='dot' style='background:"+t.color+"'></span><b>"+esc(t.label)+"</b><span>"+esc(t.sub)+"</span>";
+  b.addEventListener("click",function(){ask(t.q);if(window.innerWidth<=860)document.querySelector(".chatwrap").scrollIntoView({behavior:"smooth"})});
+  topicsEl.appendChild(b);
+});
+var quickEl=document.getElementById("quick");
+QUICK.forEach(function(q){
+  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=q;
+  b.addEventListener("click",function(){ask(q)});
+  quickEl.appendChild(b);
+});
+
+/* ---------- calculator ---------- */
+function num(id){var v=document.getElementById(id).value.replace(/[^\d]/g,"");return v?parseInt(v,10):null}
+document.getElementById("calcBtn").addEventListener("click",function(){
+  var cil=num("inCil"),fi=num("inFi"),nc=num("inNc"),qty=num("inQty");
+  var box=document.getElementById("calcResult");
+  box.className="result show warn";
+  if(cil==null||fi==null){box.innerHTML="Isi dulu <b>Total defect CIL</b> dan <b>Defect di FI (OK Repair + NC)</b>.";return}
+  var gap=fi-cil,gapPct=cil?Math.abs(gap)/cil*100:0,sehat=gapPct<5;
+  box.className="result show "+(sehat?"ok":"bad");
+  var rows="<tr><td>Gap (FI − CIL)</td><td>"+(gap>0?"+":"")+fmt(gap)+" ("+gapPct.toFixed(1).replace(".",",")+"%)</td></tr>";
+  if(nc!=null){
+    rows+="<tr><td>OK Repair</td><td>"+fmt(fi-nc)+"</td></tr>";
+    if(qty){
+      var ncPct=nc/qty*100;
+      rows+="<tr><td>NC % (target ≤4,5%)</td><td>"+ncPct.toFixed(2).replace(".",",")+"%</td></tr>"
+        +"<tr><td>OK No Repair</td><td>"+fmt(qty-fi)+"</td></tr>"
+        +"<tr><td>Total Qty OK</td><td>"+fmt(qty-nc)+"</td></tr>";
+      if(ncPct>=5)rows+="<tr><td colspan='2'><b>NC ≥5% → cek line bersama QC + Produksi.</b></td></tr>";
+    }
+  }
+  box.innerHTML="<b class='big'>Gap "+(sehat?"Sehat":"Tidak Sehat")+"</b><table>"+rows+"</table>"
+    +(sehat?"<div>Selisih di bawah 5% CIL — cek juga sebarannya per part.</div>"
+           :"<div>Selisih ≥5% CIL — telusuri part terbesar, laporkan ke Leader.</div>");
+});
+
+/* ---------- composer / reset / greeting ---------- */
+document.getElementById("composer").addEventListener("submit",function(e){
+  e.preventDefault();var v=inputEl.value;inputEl.value="";ask(v);inputEl.focus();
+});
+function greet(){
+  messagesEl.innerHTML="";
+  addMsg("<p>Halo, tim QC GIIC B. Saya asisten untuk pertanyaan <b>defect, CIL/FI, dan andon</b> — berdasarkan aturan kerja dan temuan lapangan kita.</p><p>Mau mulai dari mana?</p>","bot");
+  addFollowups(["Kenapa keropos?","Gap sehat itu berapa?","Cara isi form FI?","Rusty stay tindakannya?"]);
+}
+document.getElementById("resetBtn").addEventListener("click",greet);
+greet();
+</script>
+</body>
+</html>
