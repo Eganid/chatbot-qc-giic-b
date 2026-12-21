@@ -193,10 +193,10 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
       <span class="calc-tag">Kalkulator 2 · Defect saja</span>
       <h2>Kalkulator Defect FI</h2>
       <p class="sub">Khusus hitung <b>persen defect FI</b> — rumusnya <b>Defect FI ÷ Qty Check × 100%</b>. Ini persen defect FI, <b>bukan rasio NC</b>, jadi NC <b>tidak perlu diisi</b> di kalkulator ini. Target <b>≤4,5%</b>, di atas <b>5% wajib lapor</b> ke Kasie &amp; Foreman. Gap <b>tidak</b> dihitung di sini. OK Tanpa Repair dan Qty Check saling mengisi — isi salah satu saja juga bisa. Outflow hanya memo, tidak dikurang.</p>
-      <div><label for="defFi">Defect FI (OK Repair / NC) (pcs)</label><input id="defFi" inputmode="numeric" autocomplete="off" placeholder="cth: 1729" aria-label="Defect FI untuk hitung persen defect (pcs)"></div>
+      <div><label for="defQty">Qty Check FI (pcs)</label><input id="defQty" inputmode="numeric" autocomplete="off" placeholder="cth: 3888"></div>
       <div class="row">
         <div><label for="defOkTanpaRepair">OK Tanpa Repair (pcs)</label><input id="defOkTanpaRepair" inputmode="numeric" autocomplete="off" placeholder="cth: 2159"></div>
-        <div><label for="defQty">Qty Check FI (pcs)</label><input id="defQty" inputmode="numeric" autocomplete="off" placeholder="cth: 3888"></div>
+        <div><label for="defFi">Defect FI (OK Repair / NC) (pcs)</label><input id="defFi" inputmode="numeric" autocomplete="off" placeholder="cth: 1729" aria-label="Defect FI untuk hitung persen defect (pcs)"></div>
       </div>
       <div><label for="defOutflow">Outflow (pcs) — memo</label><input id="defOutflow" inputmode="numeric" autocomplete="off" placeholder="cth: 195"></div>
       <div class="calc-actions"><button class="btn btn-primary" id="defBtn" type="button">Hitung Defect</button><button class="btn btn-ghost" id="defClear" type="button">Bersihkan</button></div>
