@@ -172,6 +172,21 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
  .hint{font-size:.75rem;padding:0 10px 8px}
  img{max-width:100%}
 }
+
+@media(max-width:860px){
+ .app{padding:0;gap:0}
+ .chatwrap{height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}
+ .side{padding:10px}
+ .quick{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
+ .quick::-webkit-scrollbar{display:none}
+ .quick .chip{flex:none;white-space:nowrap}
+ .jump{flex-wrap:nowrap;overflow-x:auto;padding:0 10px 10px}
+ .jump button{flex:none;white-space:nowrap}
+ .chat-head p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+ .icon-btn{white-space:nowrap;padding:7px 10px;font-size:.8rem}
+ .messages{gap:9px}
+ .hint{display:none}
+}
 </style>
 </head>
 <body>
