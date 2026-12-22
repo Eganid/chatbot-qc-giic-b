@@ -212,6 +212,8 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0
  .jump{background:#0b141a}
  .jump button{background:#1f2c34;border-color:#2a3942;color:#53bdeb}
 }
+
+.msg img{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -902,6 +904,23 @@ function greet(){
 }
 document.getElementById("resetBtn").addEventListener("click",greet);
 greet();
+</script>
+
+<script>
+document.addEventListener('click',function(e){
+ var img=e.target.closest('.msg img'); if(!img) return;
+ var ov=document.createElement('div');
+ ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:9999;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:12px';
+ var big=document.createElement('img'); big.src=img.src;
+ big.style.cssText='width:100%;max-width:none;transform-origin:top center;cursor:zoom-in';
+ var zoom=false;
+ big.onclick=function(ev){ev.stopPropagation();zoom=!zoom;big.style.width=zoom?'220%':'100%';big.style.cursor=zoom?'zoom-out':'zoom-in'};
+ var close=document.createElement('button'); close.textContent='✕ Tutup';
+ close.style.cssText='position:fixed;top:14px;right:14px;z-index:10000;background:#00a884;color:#fff;border:0;border-radius:99px;padding:10px 16px;font-weight:700';
+ close.onclick=function(){ov.remove();close.remove()};
+ ov.onclick=function(){ov.remove();close.remove()};
+ ov.appendChild(big); document.body.appendChild(ov); document.body.appendChild(close);
+});
 </script>
 </body>
 </html>
