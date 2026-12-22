@@ -267,7 +267,7 @@ var KB=[
 {id:"customer",keys:["customer","costumer","blister","di customer","di costumer","temuan customer","issue customer","incoming"],
  title:"Issue di customer",
  html:"<p>Jika terjadi issue <b>rusty (karat), blister, dll. di customer</b>:</p><ol><li><b>Wajib sortir 100%</b> part atau komponen yang terkait — baik yang ada di <b>incoming</b> maupun di area <b>CIL &amp; FI</b>.</li><li>Perketat pengecekan dan sortir ulang di <b>Finishing Good</b> agar defect-nya bisa di-<b>HOLD</b>.</li><li>Part <b>NG harus di-HOLD dan tidak boleh dikirim</b>.</li><li>Hanya part yang dinyatakan <b>OK</b> yang boleh dikirim.</li></ol><p>Catat hasil sortir per part (qty OK dan qty NG/HOLD) dan laporkan ke <b>Kasie/Foreman</b>.</p>",
- follow:["Rusty stay tindakannya?","Aturan HOLD?","Eskalasi ke siapa?"]},
+ follow:["Rusty stay tindakannya?","Aturan HOLD?","Eskalasi ke siapa?","WI apa saja?","WI Inspection 1 bagaimana?","WI Inspection 2 bagaimana?","Groove stay tiap part?"]},
 
 {id:"cilfi",keys:["beda cil","cil dan fi","cil fi","inspection 1","inspection 2","apa itu cil","apa itu fi","cil itu","fi itu"],
  title:"Beda CIL dan FI",
@@ -282,7 +282,7 @@ var KB=[
 {id:"gapcause",keys:["gap besar","kenapa gap","penyebab gap","tidak tercatat","lupa catat","lupa mencatat","finishing lupa"],
  title:"Penyebab gap besar",
  html:"<p>Patokan gap <b>per part</b>: <b>sehat</b> beda FI di atas CIL sampai <b>30 pcs</b>, <b>standar</b> patokan <b>50 pcs</b> (beda 31–69 pcs), <b>tidak sehat</b> beda <b>70 pcs ke atas</b> — atau kalau FI sama/kalah dari CIL (kebalik). Yang perlu dicek:</p><ul><li><b>Gap terlalu besar (70 pcs ke atas per part)</b> — banyak defect baru ketahuan di finishing/FI yang tidak tercatat di CIL: cek tally CIL per mold, apakah checker keteteran saat conveyor menumpuk, dan defect apa yang paling banyak muncul di FI.</li><li><b>Tally FI terlewat</b> — defect yang sudah ditemukan di finishing/FI belum tercatat, jadi angka FI kelihatan kurang besar.</li><li><b>Part defect dari CIL masih di finishing/repair</b> dan belum sampai FI, atau catatan finishing-nya belum masuk.</li><li><b>CIL lebih besar dari FI (kebalik)</b> — ada part defect tercatat di CIL yang berhenti di tengah / belum tercatat di FI. Seharusnya FI yang di atas CIL.</li></ul><p>Telusuri per part, mold, dan shift/Jam — cari part yang beda CIL/FI-nya paling besar, lalu cek tally CIL, tally FI, dan catatan finishing di Jam tersebut.</p>",
- follow:["Gap sehat itu berapa?","Conveyor menumpuk, solusinya?","Eskalasi ke siapa?"]},
+ follow:["Gap sehat itu berapa?","Conveyor menumpuk, solusinya?","Eskalasi ke siapa?","WI apa saja?","WI Inspection 1 bagaimana?","WI Inspection 2 bagaimana?","Groove stay tiap part?"]},
 
 {id:"formfi",keys:["isi form fi","cara isi fi","form fi","pengisian fi","ok tanpa repair","ok no repair","ok repair","rumus fi","hitung ok"],
  title:"Cara isi form FI",
@@ -297,7 +297,7 @@ var KB=[
 {id:"nc",keys:["nc","not good","reject","target defect","defect rate","persen defect","temuan defect","defect di atas 5","wajib lapor"],
  title:"NC dan target defect",
  html:"<p><b>NC</b> = part yang tidak bisa direpair / dinyatakan tidak OK. Persennya:</p><div class='formula'>NC % = NC ÷ Qty Check × 100%</div><ul><li><b>Target defect: 4,5%</b> (turun dari 5%).</li><li><b>NC ≥ 5%</b> → wajib <b>cek line bersama</b> QC + Produksi.</li><li>Temuan defect <b>di atas 5%</b> → <b>wajib lapor ke Kasie &amp; Foreman</b>.</li><li>Defect temuan <b>≥ 100 pcs/hari</b> → buat <b>laporan formal</b> tembusan atasan.</li></ul><p>Hitung cepat pakai <b>Kalkulator Defect FI</b> di samping (khusus persen defect, terpisah dari kalkulator gap).</p>",
- follow:["Cara isi form FI?","Kapan mold di-HOLD?","Eskalasi ke siapa?"]},
+ follow:["Cara isi form FI?","Kapan mold di-HOLD?","Eskalasi ke siapa?","WI apa saja?","WI Inspection 1 bagaimana?","WI Inspection 2 bagaimana?","Groove stay tiap part?"]},
 
 {id:"rumusdefect",keys:["rasio nc","ratio nc","rumus defect","rumus persen defect","persen defect dari mana","hitung persen defect","defect fi %","rumus nc"],
  title:"Rumus persen defect FI",
@@ -354,6 +354,26 @@ var KB=[
  html:"<p>Part yang sering muncul di laporan GIIC B antara lain <b>FR 4L, FR 5H, 3RD, 2ND, dan RB</b> — termasuk stay 2ND/3RD untuk issue rusty.</p><p>Di laporan, masalah selalu disebut sebagai <b>part + mold</b> (contoh: gap terbesar pernah di 3RD, RB, dan FR 5H), bukan mold saja, supaya tindak lanjutnya jelas.</p>",
  follow:["Gap sehat itu berapa?","Rusty stay tindakannya?"]},
 
+{id:"wi",keys:["wi","work instruction","master list wi","daftar wi","wi inspection","dokumen wi","nomor wi","no wi"],
+ title:"Master List WI QC GIIC B",
+ html:"<p><b>Master List WI QC GIIC B</b> — daftar dokumen WI yang berlaku. WI Inspection 1 (CIL) dan Inspection 2 (FI) per part:</p><ul><li><b>Inspection 1 (CIL):</b> HR FR 4L45W-001, HR 2ND 4L45W-002, HR 3RD 4L45W-003, HR FR 5H45W-004, HR RB 5H45W-005, HR CTR 5H45W-006, HR CTR 5J45W-007, HR CTR 26MY-008.</li><li><b>Inspection 2 (FI):</b> HR FR 4L45W-009, HR 2ND 4L45W-010, HR 3RD 4L45W-011, HR FR 5H45W-012, HR RB 5H45W-013, HR CTR 5H45W-014, HR CTR 26MY-015/016, HR CTR 5J45W-016.</li></ul><p>Format nomor: <b>WI.PU-[model]-QC-INS1/INS2.[part]-[nomor]</b>. Revisi terakhir tercatat <b>Revisi 1, efektif 8 Juni 2026</b> (update PIC &amp; review), hardcopy &amp; softcopy.</p><p>Selain WI, ada <b>Supporting Document (SD)</b> dan <b>Check Sheet (CS)</b>: check sheet Kasie, Inspection 1, dan Inspection 2.</p><div class='alert amber'>Ini <b>daftar dokumennya</b> saja. Isi langkah kerja tiap WI mengikuti dokumen WI resmi yang berlaku di area — kalau ragu, cek hardcopy/softcopy resmi dan tanya Kasie/Foreman.</div>",
+ follow:["Beda CIL dan FI?","Cara isi form FI?","Eskalasi ke siapa?","WI apa saja?","WI Inspection 1 bagaimana?","WI Inspection 2 bagaimana?","Groove stay tiap part?"]},
+
+{id:"wiins1",keys:["wi inspection 1","langkah inspection 1","cara inspection 1","standar inspection 1","void max","burry","tambalan"],
+ title:"WI Inspection 1 (CIL)",
+ html:"<p><b>WI Inspection 1 (CIL)</b> — langkah check pad assy:</p><ol><li>Check appearance pad assy &amp; pemasangan stay: <b>tidak keropos, tidak sobek, tidak dented, void max 10 mm</b>.</li><li>Check parting line: tidak keras/tajam, <b>burry max 0,5 mm</b>, tidak pecah, tidak keropos/void, tambalan rata membentuk contour.</li><li>Check stay: tidak rusty/karat, tidak dent, tidak scratch, tidak bintik, tidak peel off.</li><li>Check groove stay sesuai spec part (lihat topik Groove stay).</li><li>Defect diberi <b>marking</b> di area defect.</li><li>Defect sama terus-menerus → informasikan ke SK terkait &amp; Kasie QC &amp; Produksi untuk action perbaikan.</li><li>Catat semua defect ke format <b>daily Inspection 1</b>, pisahkan pad NG ke pallet NG.</li><li>Beri <b>stempel tanggal</b> identifikasi (jam, tanggal, bulan, tahun) pada pad assy.</li></ol><p>Jika ada masalah segera informasikan ke Kasie/Wakasie.</p>",
+ follow:["WI Inspection 2 bagaimana?","Groove stay tiap part?","WI apa saja?","WI Inspection 1 bagaimana?","WI Inspection 2 bagaimana?","Groove stay tiap part?"]},
+
+{id:"wiins2",keys:["wi inspection 2","langkah inspection 2","cara inspection 2","standar inspection 2","stempel qc ok","tanggal produksi"],
+ title:"WI Inspection 2 (FI)",
+ html:"<p><b>WI Inspection 2 (FI)</b> — langkah check pad assy:</p><ol><li>Check <b>tanggal produksi</b>: stempel harus terlihat jelas. Tidak ada → return ke finishing.</li><li>Check appearance depan &amp; belakang: tidak keropos, tidak sobek, tidak dented, <b>void max 10 mm, tambalan tidak lebih dari 10 mm</b> dan rata membentuk contour.</li><li>Check parting line: tidak keras/tajam, <b>burry max 0,5 mm</b>, tidak pecah, tidak keropos/void, tambalan rata.</li><li>Check stay: tidak rusty/karat, dent, scratch, bintik, peel off.</li><li>Check groove stay sesuai spec part.</li><li>Ada defect → <b>marking spidol</b> di area defect, kembali ke finishing.</li><li>Catat defect ke format daily Inspection, pisahkan pad NG ke pallet NG.</li><li>Sudah OK → beri <b>stempel QC OK</b> terlihat jelas di samping pad, siap proses curing.</li></ol><p>Jika ada masalah segera informasikan ke Kasie/Wakasie.</p>",
+ follow:["WI Inspection 1 bagaimana?","Groove stay tiap part?","Cara isi form FI?"]},
+
+{id:"groove",keys:["groove","grove","spec stay","stay fr","stay 2nd","stay 3rd","stay rb","stay ctr","pin hole","lapisan stay","zinc","chrome"],
+ title:"Spec groove stay per part",
+ html:"<p><b>Spec groove stay per part (WI Inspection 1 &amp; 2):</b></p><ul><li><b>FR 4L45W:</b> kedua stay sama panjang, 3 groove di kaki kiri.</li><li><b>FR 5H45W:</b> 3 groove kaki kiri, 1 groove kaki kanan, kedua kaki sejajar.</li><li><b>2ND:</b> kedua stay sama panjang, 1 groove di kaki kanan.</li><li><b>3RD:</b> kedua stay sama panjang, 1 groove, ada pin hole di ujung kaki.</li><li><b>RB:</b> 1 groove kaki kiri, panjang kaki berbeda, kaki kanan lebih panjang.</li><li><b>CTR 5H45W:</b> 1 groove kaki kiri, kedua kaki sama panjang.</li><li><b>CTR 26MY:</b> 1 groove kaki kiri, sama panjang, lapisan stay <b>Zinc</b>.</li><li><b>CTR 5J45:</b> 1 groove kaki kiri, sama panjang, lapisan stay <b>Chrome</b>.</li></ul><p>Stay juga harus bebas rusty/karat, dent, scratch, bintik, dan peel off.</p>",
+ follow:["WI Inspection 1 bagaimana?","WI Inspection 2 bagaimana?","Rusty stay tindakannya?"]},
+
 {id:"salam",keys:["halo","hai","hello","pagi","siang","malam","assalamualaikum"],
  title:"Salam",
  html:"<p>Halo! Saya asisten QC GIIC B. Tanya saja soal <b>defect</b> (keropos, void, rusty), <b>CIL/FI</b> (gap, form FI, NC), <b>andon</b>, atau <b>sortir &amp; HOLD</b>.</p><p>Contoh: <i>“kenapa keropos?”</i>, <i>“gap sehat berapa?”</i>, atau ketik angka per part: <i>“gap cil 120 fi 150”</i>.</p>",
@@ -366,9 +386,10 @@ var TOPICS=[
  {q:"Gap sehat itu berapa?",label:"Gap CIL/FI",sub:"Per part: 30 / 50 / 70 pcs",color:"#1d6fd1"},
  {q:"Cara isi form FI?",label:"Form FI",sub:"Rumus OK & NC",color:"#15803d"},
  {q:"Andon itu apa?",label:"Andon",sub:"Angka OK/NC per Jam",color:"#b45309"},
- {q:"Aturan HOLD?",label:"HOLD",sub:"Kapan part/mold ditahan",color:"#7c3aed"}
+ {q:"Aturan HOLD?",label:"HOLD",sub:"Kapan part/mold ditahan",color:"#7c3aed"},
+ {q:"WI apa saja?",label:"WI",sub:"Master List WI QC",color:"#0f766e"}
 ];
-var QUICK=["Beda CIL dan FI?","Apa itu outflow?","Target defect berapa?","Cara sortir ulang di Finishing Good?","Issue rusty/blister di customer?","Menemukan NG, pakai SCW?","Eskalasi ke siapa?"];
+var QUICK=["Beda CIL dan FI?","Apa itu outflow?","Target defect berapa?","Cara sortir ulang di Finishing Good?","Issue rusty/blister di customer?","Menemukan NG, pakai SCW?","Eskalasi ke siapa?","WI apa saja?","WI Inspection 1 bagaimana?","WI Inspection 2 bagaimana?","Groove stay tiap part?"];
 
 /* ---------- chat rendering ---------- */
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
